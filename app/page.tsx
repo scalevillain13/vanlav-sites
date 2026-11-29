@@ -17,10 +17,10 @@ import Faq from '@/components/Faq';
 import Anatomy from '@/components/Anatomy';
 import Speed from '@/components/Speed';
 import Shots from '@/components/Shots';
-import Pains from '@/components/Pains';
 import Growth from '@/components/Growth';
 import { Divider } from '@/components/Glow';
 import JsonLd from '@/components/JsonLd';
+import { Suspense } from 'react';
 import { HOME_FAQ } from '@/lib/services-content';
 import { homeLd } from '@/lib/seo';
 import { NICHES } from '@/lib/niche-content';
@@ -34,26 +34,25 @@ export default function Home() {
       <main>
         <Hero />
         <Marquee />
-        <Pains />
-        <Growth />
+        <Suspense><Growth /></Suspense>
         <Divider />
-        <Author />
-        <Showcase3D />
-        <div data-reveal=""><Catalog niches={NICHES.map((n) => ({ slug: n.slug, name: n.name }))} /></div>
-        <Shots />
+        <Suspense><Author /></Suspense>
+        <Suspense><Showcase3D /></Suspense>
+        <Suspense><div data-reveal=""><Catalog niches={NICHES.map((n) => ({ slug: n.slug, name: n.name }))} /></div></Suspense>
+        <Suspense><Shots /></Suspense>
         <Divider mark="diamond" />
-        <div data-reveal=""><Process /></div>
-        <div data-reveal=""><Benefits /></div>
-        <div data-reveal=""><Pricing /></div>
-        <div data-reveal=""><CustomBlock /></div>
-        <Anatomy />
+        <Suspense><div data-reveal=""><Process /></div></Suspense>
+        <Suspense><div data-reveal=""><Benefits /></div></Suspense>
+        <Suspense><div data-reveal=""><Pricing /></div></Suspense>
+        <Suspense><div data-reveal=""><CustomBlock /></div></Suspense>
+        <Suspense><Anatomy /></Suspense>
         <Divider mark="arrows" />
-        <Speed />
-        <div data-reveal=""><Services /></div>
-        <Automation />
+        <Suspense><Speed /></Suspense>
+        <Suspense><div data-reveal=""><Services /></div></Suspense>
+        <Suspense><Automation /></Suspense>
         <Divider />
-        <div data-reveal=""><Faq items={HOME_FAQ} title="Частые вопросы о разработке сайтов" label="Вопросы и ответы" /></div>
-        <div data-reveal=""><CTA /></div>
+        <Suspense><div data-reveal=""><Faq items={HOME_FAQ} title="Частые вопросы о разработке сайтов" label="Вопросы и ответы" /></div></Suspense>
+        <Suspense><div data-reveal=""><CTA /></div></Suspense>
       </main>
       <Footer />
     </div>

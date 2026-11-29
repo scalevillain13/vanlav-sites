@@ -77,8 +77,8 @@
 
 /* ---------- лёгкий режим для телефонов ---------- */
 /* ленивый рендер новых секций: пока секция далеко за экраном, браузер не считает её стили и анимации */
-#why, #growth, #anatomy, #process { content-visibility: auto; contain-intrinsic-size: auto 1400px; }
-.cv-done :is(#why, #growth, #anatomy, #process) { content-visibility: visible; }
+#growth, #anatomy, #process { content-visibility: auto; contain-intrinsic-size: auto 1400px; }
+.cv-done :is(#growth, #anatomy, #process) { content-visibility: visible; }
 @media (max-width: 760px), (pointer: coarse) {
   /* свечение через drop-shadow дорого перерисовывать на телефоне — оставляем статичный блеск, без бесконечных анимаций у декора */
   .gk-spark.tw, .gk-orbit ellipse.hot, .gk-circuit .pulse { animation: none; }

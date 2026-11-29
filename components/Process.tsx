@@ -25,13 +25,31 @@ function Chat() {
     </div>
   );
 }
+// шаг 2 — развилка: готовый сайт из каталога или дизайн с нуля
 function Paths() {
   return (
     <div className="pv pv-paths" aria-hidden="true">
-      <figure className="pol p1"><img src="/shots/briz-hero.webp" alt="" loading="lazy" /><figcaption>готовый</figcaption></figure>
-      <figure className="pol p2"><img src="/shots/lume-hero.webp" alt="" loading="lazy" /><figcaption>с нуля</figcaption></figure>
-      <figure className="pol p3"><img src="/shots/napor-pipe.webp" alt="" loading="lazy" /><figcaption>или так</figcaption></figure>
-      <span className="tape t1" /><span className="tape t2" />
+      <span className="fk-start">Ваша задача</span>
+      <svg className="fk" viewBox="0 0 200 48" preserveAspectRatio="none">
+        <path d="M100 0 V10 C100 26, 50 22, 50 48" pathLength={1} />
+        <path d="M100 0 V10 C100 26, 150 22, 150 48" pathLength={1} />
+      </svg>
+      <div className="fk-ways">
+        <div className="way">
+          <div className="w-thumbs">
+            {['briz', 'lume', 'napor'].map((id) => <img key={id} src={`/sites/${id}/thumb.webp`} alt="" width={320} height={180} loading="lazy" decoding="async" />)}
+          </div>
+          <b>Готовый сайт</b>
+          <small>из каталога · от 9 900 ₽</small>
+          <em>быстрее и дешевле</em>
+        </div>
+        <div className="way">
+          <div className="w-wire"><i className="n" /><i className="h" /><i className="h s" /><span><i /><i /><i /></span></div>
+          <b>С нуля</b>
+          <small>свой дизайн · от 19 900 ₽</small>
+          <em>уникально под вас</em>
+        </div>
+      </div>
     </div>
   );
 }

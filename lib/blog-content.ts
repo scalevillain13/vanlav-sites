@@ -76,7 +76,7 @@ export const ARTICLES: Article[] = [
       { h2: '9. Нет аналитики', p: ['Без Яндекс Метрики и целей непонятно, откуда приходят люди и где они уходят. Невозможно улучшать то, что не измеряешь.'],
         tip: 'Начните с трёх быстрых исправлений: цены на первом экране, кнопка заявки везде, заявки в Telegram. Это часто даёт рост уже в первую неделю.' },
     ],
-    links: [{ href: '/#why', text: 'Диагностика: узнаёте свой сайт?' }, { href: '/uslugi/telegram-bot-dlya-zayavok', text: 'Заявки с сайта в Telegram' }, { href: '/uslugi/seo-prodvizhenie', text: 'SEO-оптимизация' }],
+    links: [{ href: '/#growth', text: 'Что даёт современный сайт' }, { href: '/uslugi/telegram-bot-dlya-zayavok', text: 'Заявки с сайта в Telegram' }, { href: '/uslugi/seo-prodvizhenie', text: 'SEO-оптимизация' }],
   },
   {
     slug: 'zayavki-s-sajta-v-telegram',
