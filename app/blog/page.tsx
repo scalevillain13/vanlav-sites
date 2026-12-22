@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESC,
   alternates: { canonical: '/blog' },
-  openGraph: { title: TITLE, description: DESC, url: '/blog', images: [{ url: '/og.jpg', width: 1200, height: 630 }] },
+  openGraph: { title: TITLE, description: DESC, url: '/blog', images: [{ url: '/brand/vanlav-studio.jpg', width: 1200, height: 630 }] },
 };
 
 const date = (iso: string) => new Date(iso).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });

@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     description: a.description,
     keywords: a.keywords,
     alternates: { canonical: path },
-    openGraph: { title: a.metaTitle, description: a.description, url: path, type: 'article', publishedTime: a.date, authors: ['Александр'], images: [{ url: '/og.jpg', width: 1200, height: 630 }] },
-    twitter: { card: 'summary_large_image', title: a.metaTitle, description: a.description, images: ['/og.jpg'] },
+    openGraph: { title: a.metaTitle, description: a.description, url: path, type: 'article', publishedTime: a.date, authors: ['Александр'], images: [{ url: '/brand/vanlav-studio.jpg', width: 1200, height: 630 }] },
+    twitter: { card: 'summary_large_image', title: a.metaTitle, description: a.description, images: ['/brand/vanlav-studio.jpg'] },
   };
 }
 

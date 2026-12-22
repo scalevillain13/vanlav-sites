@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!n) return {};
   const path = '/sajt-dlya/' + n.slug;
   const site = SITES.find((s) => s.id === n.templates[0]);
-  const img = site?.cover || '/og.jpg';
+  const img = site?.cover || '/brand/vanlav-studio.jpg';
   return {
     title: { absolute: n.metaTitle },
     description: n.metaDescription,

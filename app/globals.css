@@ -723,8 +723,7 @@ input.field, textarea.field { border-radius: 10px; }
 .hero-float {background:white;color:var(--text);box-shadow:0 12px 35px #0e2d6524}
 .hero-float:hover {color:var(--accent)}
 .hero-float .p,.auto-card .top i{color:#fff}
-.logo-img{filter:hue-rotate(218deg) saturate(1.35)}
-.footer-logo{background:#121f47;border-radius:20px;filter:hue-rotate(220deg)}
+.footer-logo{border-radius:20px}
 .plan.light,.custom-box,.tpl-box.light {--muted-2:#b9cdfd;--pm:#dce4ff;--pl:#43517a}
 .contract{position:relative;color:var(--text)}
 .contract strong{color:var(--accent)}

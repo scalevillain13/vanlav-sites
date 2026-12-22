@@ -8,7 +8,7 @@ import { ARTICLES } from '@/lib/blog-content';
 export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
-    { url: abs('/'), images:[abs('/og.jpg')], changeFrequency: 'weekly', priority: 1 },
+    { url: abs('/'), images:[abs('/brand/vanlav-studio.jpg')], changeFrequency: 'weekly', priority: 1 },
     { url: abs('/uslugi'), changeFrequency: 'monthly', priority: 0.9 },
     ...SERVICE_PAGES.map((p) => ({ url: abs('/uslugi/' + p.slug), changeFrequency: 'monthly' as const, priority: 0.8 })),
     { url: abs('/sajt-dlya'), changeFrequency: 'monthly', priority: 0.85 },

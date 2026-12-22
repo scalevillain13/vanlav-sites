@@ -35,8 +35,8 @@ export function organizationLd() {
     alternateName: ['Ванлав Разработка', 'Vanlav', 'Студия Ванлав'],
     description: HOME_DESCRIPTION,
     url: abs('/'),
-    logo: abs('/icon-512.png'),
-    image: abs('/og.jpg'),
+    logo: abs('/brand/vanlav-512.png'),
+    image: abs('/brand/vanlav-studio.jpg'),
     priceRange: '₽₽',
     currenciesAccepted: 'RUB',
     address: { '@type': 'PostalAddress', addressLocality: CITY, addressRegion: 'Москва', addressCountry: 'RU' },
@@ -94,7 +94,7 @@ export function homeLd() {
   return { '@context': 'https://schema.org', '@graph': [organizationLd(), websiteLd(), {
     '@type':'WebPage', '@id':abs('/#home'), url:abs('/'), name:HOME_TITLE, description:HOME_DESCRIPTION,
     isPartOf:{'@id':WEBSITE_ID}, about:{'@id':ORG_ID}, inLanguage:'ru-RU',
-    primaryImageOfPage:{'@type':'ImageObject',url:abs('/og.jpg'),width:1200,height:630},
+    primaryImageOfPage:{'@type':'ImageObject',url:abs('/brand/vanlav-studio.jpg'),width:1200,height:630},
     hasPart: ['crm','ai','integration'].map((id)=>({'@type':'WebPageElement',name:SERVICES.find(s=>s.id===id)?.title,url:abs('/#'+id)}))
   }, faqLd(HOME_FAQ), catalogLd()] };
 }
@@ -176,7 +176,7 @@ export function articleLd(a: Article, path: string) {
         dateModified: a.date,
         inLanguage: 'ru-RU',
         keywords: a.keywords.join(', '),
-        image: abs('/og.jpg'),
+        image: abs('/brand/vanlav-studio.jpg'),
         author: { '@type': 'Person', name: AUTHOR.name, url: abs('/#about'), sameAs: [AUTHOR.githubUrl] },
         publisher: { '@id': ORG_ID },
       },
