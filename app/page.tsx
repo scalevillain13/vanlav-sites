@@ -2,7 +2,7 @@ import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import Marquee from '@/components/Marquee';
 import Author from '@/components/Author';
-import Showcase3D from '@/components/Showcase3D';
+import Business from '@/components/Business';
 import Catalog from '@/components/Catalog';
 import Process from '@/components/Process';
 import Benefits from '@/components/Benefits';
@@ -17,6 +17,7 @@ import Faq from '@/components/Faq';
 import Anatomy from '@/components/Anatomy';
 import Speed from '@/components/Speed';
 import Shots from '@/components/Shots';
+import Solutions from '@/components/Solutions';
 import Growth from '@/components/Growth';
 import { Divider } from '@/components/Glow';
 import JsonLd from '@/components/JsonLd';
@@ -35,9 +36,9 @@ export default function Home() {
         <Hero />
         <Marquee />
         <Suspense><Growth /></Suspense>
+        <Solutions />
         <Divider />
         <Suspense><Author /></Suspense>
-        <Suspense><Showcase3D /></Suspense>
         <Suspense><div data-reveal=""><Catalog niches={NICHES.map((n) => ({ slug: n.slug, name: n.name }))} /></div></Suspense>
         <Suspense><Shots /></Suspense>
         <Divider mark="diamond" />
@@ -51,7 +52,8 @@ export default function Home() {
         <Suspense><div data-reveal=""><Services /></div></Suspense>
         <Suspense><Automation /></Suspense>
         <Divider />
-        <Suspense><div data-reveal=""><Faq items={HOME_FAQ} title="Частые вопросы о разработке сайтов" label="Вопросы и ответы" /></div></Suspense>
+        <Suspense><div data-reveal=""><Business /></div></Suspense>
+        <Suspense><div data-reveal=""><Faq items={HOME_FAQ} title="Частые вопросы" label="Вопросы и ответы" /></div></Suspense>
         <Suspense><div data-reveal=""><CTA /></div></Suspense>
       </main>
       <Footer />

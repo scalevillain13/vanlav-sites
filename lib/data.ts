@@ -45,7 +45,7 @@ export const AUTHOR = {
   age: 19,
   experienceYears: 4,
   startYear: 2022,
-  city: 'Сочи',
+  city: 'Москва',
   photo: '',
   github: 'scalevillain13',
   githubUrl: 'https://github.com/scalevillain13',
@@ -69,18 +69,21 @@ export type Service = {
 };
 
 const RAW_SERVICES: Service[] = [
+  { id: 'crm', title:'CRM-системы',text:'База клиентов, история общения, задачи и этапы сделок в одном рабочем окне.',from:20990,auto:true,points:['Воронка продаж','Права сотрудников','Отчёты и аналитика'] },
+  { id:'ai',title:'ИИ-ассистенты',text:'Помощник для сотрудников и клиентов с ответами по вашим инструкциям, каталогу и прайсу.',from:8800,auto:true,points:['База знаний','Проверка ответов','Передача диалога человеку'] },
+  { id:'integration',title:'Автоматизация',text:'Свяжу сайт, мессенджеры, CRM и таблицы. Заявки попадают к менеджеру без ручного ввода.',from:5800,auto:true,points:['Интеграции по API','Уведомления','Контроль ошибок'] },
   { id: 'card', title: 'Сайт-визитка с нуля', text: 'Одностраничный сайт о компании или специалисте с уникальным дизайном: услуги, контакты, форма заявки.', from: 14900 },
   { id: 'landing', title: 'Лендинг с нуля на заказ', text: 'Продающая страница под вашу услугу или рекламную кампанию — дизайн и тексты с нуля.', from: 19900 },
   { id: 'multi', title: 'Многостраничный сайт с нуля', text: 'Сайт компании под ключ: разделы услуг, портфолио, отдельные страницы — структура и дизайн под вас.', from: 34900 },
-  { id: 'design', title: 'Дизайн сайта', text: 'Макет сайта в Figma под вашу компанию — для своей разработки или для меня.', from: 9900 },
-  { id: 'logo', title: 'Логотип', text: 'Знак и начертание названия, варианты для сайта, соцсетей и печати.', from: 4900 },
+  { id: 'design', title: 'Дизайн сайта', text: 'Макет сайта в Figma под вашу компанию — для своей разработки или для меня.', from: 5500 },
+  { id: 'logo', title: 'Логотип', text: 'Знак и начертание названия, варианты для сайта, соцсетей и печати.', from: 2300 },
   { id: 'seo', title: 'SEO-оптимизация', text: 'Структура, мета-теги, скорость загрузки, подключение к Яндексу и Google.', from: 7900 },
   { id: 'security', title: 'Веб-безопасность', text: 'Аудит и настройка: SSL, заголовки безопасности, защита форм, резервные копии.', from: 5900 },
   { id: 'tgbot', title: 'Telegram-бот для заявок', text: 'Заявки с сайта сразу приходят вам в Telegram: имя, телефон, услуга, страница.', from: 4900, auto: true,
     points: ['Мгновенные уведомления', 'Кнопки «Принять» и «Перезвонить»', 'Несколько получателей'] },
   { id: 'bots', title: 'Telegram-боты под задачу', text: 'Запись клиентов, каталог услуг, ответы на частые вопросы, уведомления и рассылки.', from: 14900, auto: true,
     points: ['Запись и напоминания', 'Каталог и прайс в боте', 'Рассылки клиентам'] },
-  { id: 'admin', title: 'Админ-панель', text: 'Управление заявками, клиентами, услугами, ценами и контентом сайта без программиста.', from: 24900, auto: true,
+  { id: 'admin', title: 'Админ-панель', text: 'Управление заявками, клиентами, услугами, ценами и контентом сайта без программиста.', from: 12000, auto: true,
     points: ['Заявки и статусы', 'Редактирование услуг и цен', 'Доступы для сотрудников'] },
 ];
 
@@ -111,30 +114,21 @@ export const CATEGORIES = ['Все', 'Строительство', 'Авто', '
 // image — длинная склейка экранов сайта шириной 1280px (крутится на ноутбуке и показывается на странице шаблона),
 // cover — один первый экран для карточек.
 const RAW_SITES: RawSite[] = [
-  // Живой сайт — https://napor-landing.vercel.app/
   {
-    id: 'napor', title: 'НАПОР', niche: 'Сантехника', group: 'Услуги',
-    description: 'Сайт аварийной сантехнической службы: 3D-план квартиры, прайс-диапазоны и вызов мастера за 40 минут.',
-    tagline: 'Готовый сайт для сантехнической службы',
-    price: PRICES.ready.from, image: '/sites/napor/full.jpg', imageH: 10016, cover: '/sites/napor/cover.jpg', coverH: 701, demoUrl: 'https://napor-landing.vercel.app/', domain: 'napor-landing.vercel.app',
-    preview: {
-      variant: 'split', bg: '#F3F3EF', ink: '#14171A', muted: '#4B5058', accent: '#3BB1DF', accentInk: '#FFFFFF',
-      panel: '#14171A', panelInk: '#FFFFFF', surface: '#FFFFFF', line: '#DDDDD6',
-      brand: 'НАПОР', phone: '+7 (843) 200-00-00', nav: ['Услуги', 'Цены', 'О мастере', 'Контакты'],
-      eyebrow: 'Сантехнические работы', headline: 'Сантехник на дом в день обращения',
-      sub: 'Устраним засор, заменим смеситель, установим бойлер. Гарантия на все виды работ.',
-      cta: 'Вызвать мастера', cta2: 'Прайс-лист', points: ['Фиксированные цены', 'Гарантия', 'Без выходных'],
-      panelLabel: 'Аварийная служба', badge: '24/7', badgeCaption: 'Выезд мастера в любое время',
-      services: ['Устранение засоров', 'Установка сантехники', 'Замена труб', 'Подключение техники'],
-      contactTitle: 'Вызовите мастера', contactSub: 'Перезвоним и согласуем время визита',
-    },
+    id:'yoom', title:'yoom.pro', niche:'Новостройки', group:'Недвижимость',
+    description:'Каталог новостроек с подбором квартир, планировками и ценами застройщиков.',
+    tagline:'Платформа для выбора квартиры', price:PRICES.ready.from,
+    image:'/sites/yoom/full.webp', imageH:6150, cover:'/sites/yoom/cover.webp', coverH:720,
+    demoUrl:'https://yoom.pro/', domain:'yoom.pro',
+    preview:{variant:'split',bg:'#fff',ink:'#201d19',muted:'#565351',accent:'#ff6900',accentInk:'#fff',panel:'#fff0df',surface:'#fff',line:'#f0e2d4',
+      brand:'yoom.pro',phone:'',nav:['Каталог','Подбор','Комплексы'],eyebrow:'Недвижимость',headline:'Новостройки без посредников',sub:'Планировки и цены от застройщиков',cta:'Смотреть каталог',cta2:'Подобрать квартиру',points:['Районы','Цены','Планировки'],services:['Каталог','Подбор квартиры'],contactTitle:'Подобрать квартиру',contactSub:'Расскажите о пожеланиях'},
   },
   // Живой сайт — https://briz-inky.vercel.app/
   {
     id: 'briz', title: 'Бриз', niche: 'Клининговые услуги', group: 'Услуги',
     description: 'Сайт клининговой компании: виды уборки с ценами, до/после, команда, отзывы и заявка в один клик.',
     tagline: 'Готовый сайт для клининговой компании',
-    price: PRICES.ready.from, image: '/sites/briz/full.jpg', imageH: 6005, cover: '/sites/briz/cover.jpg', coverH: 704, demoUrl: 'https://briz-inky.vercel.app/', domain: 'briz-inky.vercel.app',
+    price: PRICES.ready.from, image: '/sites/briz/full.webp', imageH: 6005, cover: '/sites/briz/cover.webp', coverH: 704, demoUrl: 'https://briz-inky.vercel.app/', domain: 'briz-inky.vercel.app',
     preview: {
       variant: 'stack', bg: '#F5F4EE', ink: '#13302A', muted: '#4A5A55', accent: '#D9F26B', accentInk: '#13302A',
       heroBg: '#F5F4EE', heroInk: '#13302A', heroMuted: '#4A5A55', heroLine: '#DDDCD4', surface: '#FFFFFF', line: '#DDDCD4',
@@ -151,7 +145,7 @@ const RAW_SITES: RawSite[] = [
     id: 'lume', title: 'Lumé Studio', niche: 'Косметология и уход', group: 'Красота',
     description: 'Сайт студии эстетики и косметологии: направления ухода, мастера, подбор процедуры, абонементы и онлайн-запись в несколько шагов.',
     tagline: 'Готовый сайт для студии красоты и косметологии',
-    price: PRICES.ready.from, image: '/sites/lume/full.jpg', imageH: 10630, cover: '/sites/lume/cover.jpg', coverH: 805, demoUrl: 'https://beauty-chi-ochre.vercel.app/', domain: 'beauty-chi-ochre.vercel.app',
+    price: PRICES.ready.from, image: '/sites/lume/full.webp', imageH: 10630, cover: '/sites/lume/cover.webp', coverH: 805, demoUrl: 'https://beauty-chi-ochre.vercel.app/', domain: 'beauty-chi-ochre.vercel.app',
     preview: {
       variant: 'split', bg: '#F5EFE7', ink: '#1A1614', muted: '#6A6258', accent: '#6E4A33', accentInk: '#FFFFFF',
       panel: '#1A1614', panelInk: '#F5EFE7', surface: '#FFFFFF', line: '#E3DBCF', serif: true, weight: 500,
@@ -320,7 +314,7 @@ const RAW_SITES: RawSite[] = [
 
 const MOCK_H = MOCK_PREVIEWS as Record<string, number>;
 
-export const SITES: Site[] = RAW_SITES.map((s) => ({
+const PROJECTS: Site[] = RAW_SITES.map((s) => ({
   ...s,
   // для заглушек — заранее отрендеренная картинка макета (npm run previews)
   ...(!s.image && MOCK_H[s.id] ? { cover: `/sites/mock/${s.id}.webp`, coverH: MOCK_H[s.id] } : {}),
@@ -331,8 +325,8 @@ export const SITES: Site[] = RAW_SITES.map((s) => ({
   live: !!s.demoUrl,
 }));
 
-/** Что крутится на экранах 3D-ноутбуков: сначала живые сайты (Бриз, Lumé), Напор не показываем */
-export const SCREEN_SITES: Site[] = SITES.filter((s) => s.id !== 'napor').sort((a, b) => Number(b.live) - Number(a.live));
+export const SITES = PROJECTS;
+export const SCREEN_SITES = PROJECTS.filter(s => s.live);
 
 export const NICHES = Array.from(new Set(SITES.map((s) => s.niche))).concat(['Другая ниша']);
 

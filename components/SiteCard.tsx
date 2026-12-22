@@ -4,7 +4,7 @@ import SitePreview from './SitePreview';
 
 export default function SiteCard({ site }: { site: Site }) {
   return (
-    <Link href={site.url} className="site-card">
+    <Link prefetch={false} href={site.url} className="site-card">
       <div className="frame">
         <div className="bar">
           <span className="dots"><i /><i /><i /></span>

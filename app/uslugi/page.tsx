@@ -9,8 +9,8 @@ import { PRICES, SERVICES, formatPrice } from '@/lib/data';
 import { SERVICE_PAGES } from '@/lib/services-content';
 import { breadcrumbsLd, organizationLd } from '@/lib/seo';
 
-const TITLE = 'Услуги и цены на разработку сайтов в Сочи';
-const DESC = 'Разработка сайтов с нуля: визитки, лендинги, многостраничные сайты под ключ. Дизайн, логотипы, SEO, защита сайта, Telegram-боты и админ-панели. Цены от 4 900 ₽.';
+const TITLE = 'Услуги и цены на разработку в Москве';
+const DESC = 'CRM, ИИ-ассистенты, автоматизация, сайты: визитки, лендинги, многостраничные сайты под ключ. Дизайн, логотипы, SEO, защита сайта, Telegram-боты и админ-панели. Цены от 2 300 ₽.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -31,9 +31,9 @@ export default function ServicesHub() {
           <div className="svc-hero">
             <div>
               <span className="eyebrow">Студия Ванлав</span>
-              <h1 className="tpl-h1" style={{ fontSize: 'clamp(32px,5vw,72px)' }}>Услуги и цены на разработку сайтов</h1>
+              <h1 className="tpl-h1" style={{ fontSize: 'clamp(32px,5vw,72px)' }}>ИТ-решения и цены</h1>
             </div>
-            <p className="svc-lead">Делаю сайты полностью с нуля на заказ и адаптирую готовые решения. Всё, что нужно сайту для заявок: дизайн, SEO, защита, Telegram-бот и админ-панель — в одних руках.</p>
+            <p className="svc-lead">Разрабатываю CRM, ИИ-ассистентов, ботов и сайты. Помогу выбрать, с чего начать, если нужно автоматизировать несколько процессов сразу.</p>
           </div>
           <div className="svc-grid">
             <Link href="/#catalog" className="svc-card">

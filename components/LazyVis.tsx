@@ -9,6 +9,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
  */
 export default function LazyVis({ children, className, style, margin = '120% 0px', ariaHidden = true }: { children: ReactNode; className?: string; style?: CSSProperties; margin?: string; ariaHidden?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
+  const [visible,setVisible] = useState(false);
   const [on, setOn] = useState(false);
   useEffect(() => {
     const el = ref.current; if (!el) return;
@@ -17,5 +18,12 @@ export default function LazyVis({ children, className, style, margin = '120% 0px
     io.observe(el);
     return () => io.disconnect();
   }, [margin]);
-  return <div ref={ref} className={className} style={style} aria-hidden={ariaHidden || undefined}>{on ? children : null}</div>;
+  useEffect(()=>{
+    const el=ref.current;
+    if (!el || className!=='sv-vis' || !('IntersectionObserver' in window)) return;
+    const io=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting));
+    io.observe(el);
+    return ()=>io.disconnect();
+  },[className]);
+  return <div ref={ref} className={visible?className+' in-view':className} style={style} aria-hidden={ariaHidden || undefined}>{on ? children : null}</div>;
 }

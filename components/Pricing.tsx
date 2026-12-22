@@ -16,7 +16,7 @@ export default function Pricing({ base = '' }: { base?: string }) {
           <span className="label">Цены</span>
           <h2 className="h2">Две понятные модели</h2>
         </div>
-        <p className="lead" style={{ maxWidth: 480 }}>Итоговая цена зависит от объёма работы. Обсуждаем задачу — и я называю стоимость до начала работ, без доплат по ходу.</p>
+        <p className="lead" style={{ maxWidth: 480 }}>Для сайта можно взять готовую основу или заказать индивидуальную разработку. Для CRM, ИИ-ассистентов и автоматизации есть <a href={base+"#solutions"} style={{color:"var(--accent)",textDecoration:"underline",textUnderlineOffset:"3px"}}>отдельные цены</a>.</p>
       </div>
 
       <div className="price-duo">
@@ -24,7 +24,7 @@ export default function Pricing({ base = '' }: { base?: string }) {
         <article className="receipt">
           <div className="rc-paper">
             <header className="rc-head">
-              <span>Ванлав · студия сайтов</span>
+              <span>Ванлав · разработка</span>
               <span>Чек № 001</span>
             </header>
             <h3>{r.name}</h3>
@@ -47,8 +47,8 @@ export default function Pricing({ base = '' }: { base?: string }) {
         {/* Сайт с нуля — чертёж */}
         <article className="blueprint">
           <header className="bp-head">
-            <span>Лист 01 · индивидуальный проект</span>
-            <span>М 1:1</span>
+            <span>Ванлав · свой дизайн</span>
+            <span>Проект № 002</span>
           </header>
           <h3>{c.name}</h3>
           <div className="bp-sketch" aria-hidden="true">
@@ -70,7 +70,7 @@ export default function Pricing({ base = '' }: { base?: string }) {
       <div className="addons">
         <div className="addons-h">
           <b>Можно добавить к любому сайту</b>
-          <span>цены «от», точная — после обсуждения</span>
+          <span>Точная стоимость зависит от объёма работ</span>
         </div>
         <div className="addons-list">
           {addons.map((s, i) => (

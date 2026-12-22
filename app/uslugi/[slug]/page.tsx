@@ -1,3 +1,4 @@
+import { ARTICLES } from '@/lib/blog-content';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -38,7 +39,7 @@ const STEPS = [
   { num: '01', title: 'Задача', text: 'Созваниваемся или переписываемся в Telegram: цели, аудитория, примеры, сроки.' },
   { num: '02', title: 'Смета', text: 'Фиксирую состав работ и цену до старта — без доплат по ходу.' },
   { num: '03', title: 'Разработка', text: 'Показываю промежуточные результаты, вносим правки на каждом этапе.' },
-  { num: '04', title: 'Запуск', text: 'Публикую, подключаю аналитику и передаю доступы. Остаюсь на связи.' },
+  { num: '04', title: 'Запуск', text: 'Проверяем рабочие сценарии, переношу проект на сервер и передаю доступы и инструкции.' },
 ];
 
 export default async function ServicePage({ params }: Params) {
@@ -74,7 +75,7 @@ export default async function ServicePage({ params }: Params) {
               <div className="tpl-price"><b>{svc.priceLabel}</b><span>итоговую цену фиксирую до старта</span></div>
               <div className="btn-row" style={{ gap: 12 }}>
                 <a href="#order" className="btn btn-accent btn-icon">Заказать <span className="ic">→</span></a>
-                <Link href="/#catalog" className="btn btn-outline">Примеры работ</Link>
+                <Link href={["crm","ai","integration"].includes(svc.id) ? "/#"+svc.id : "/#shots"} className="btn btn-outline">Примеры работы</Link>
               </div>
             </div>
           </div>
@@ -91,7 +92,7 @@ export default async function ServicePage({ params }: Params) {
               <div className="incl">
                 {page.includes.map((f) => (
                   <div key={f}>
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ flex: 'none' }} aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="#FF5A1F" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ flex: 'none' }} aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
                     <span>{f}</span>
                   </div>
                 ))}
@@ -107,6 +108,9 @@ export default async function ServicePage({ params }: Params) {
           </div>
         </section>
 
+        {ARTICLES.filter(a=>a.links.some(l=>l.href==='/uslugi/'+page.slug)).slice(0,2).map(a=>
+          <div className="related-head" key={a.slug}><Link href={'/blog/'+a.slug}>{a.title} →</Link></div>
+        )}
         {page.showTemplates && (
           <section className="tpl-sec">
             <div className="related-head">

@@ -6,6 +6,7 @@ import { NICHES } from '@/lib/niche-content';
 
 export default function Footer({ base = '' }: { base?: string }) {
   const links = [
+    {label:'Кейсы',href:base+'#shots'}, {label:'Документы',href:base+'#docs'},
     { label: 'Каталог', href: base + '#catalog' },
     { label: 'Услуги', href: base + '#services' },
     { label: 'Как это работает', href: base + '#process' },
@@ -17,7 +18,7 @@ export default function Footer({ base = '' }: { base?: string }) {
       <div className="footer-inner">
         <div className="footer-grid">
           <div>
-            <Image src="/brand/logo.png" alt="Ванлав — студия разработки сайтов" width={240} height={146} className="footer-logo" sizes="240px" />
+            <Image src="/brand/logo.png" alt="Ванлав — разработка для бизнеса" width={240} height={146} className="footer-logo" sizes="240px" />
             <div className="footer-tag" aria-hidden="true"><span className="hand">Делаем красиво. Делаем с умом.</span><svg viewBox="0 0 260 20"><path d="M4 12 C 70 4, 150 4, 256 10" /></svg></div>
           </div>
           <nav aria-label="Навигация в подвале">
@@ -30,7 +31,7 @@ export default function Footer({ base = '' }: { base?: string }) {
           <nav aria-label="Сайты для ниш">
             {NICHES.slice(0, 6).map((n) => <Link key={n.slug} href={'/sajt-dlya/' + n.slug}>{n.h1.replace(/^Сайт для /, 'Сайт для ')}</Link>)}
             <Link href="/sajt-dlya">Все ниши →</Link>
-            <Link href="/blog">Блог о сайтах →</Link>
+            <Link href="/blog">Блог студии →</Link>
           </nav>
           <a href={CONTACT.telegramUrl} target="_blank" rel="noopener" className="footer-tg">
             <small>Основной способ связи — Telegram</small>
@@ -39,11 +40,11 @@ export default function Footer({ base = '' }: { base?: string }) {
         </div>
         <svg aria-hidden="true" focusable="false" className="wordmark" viewBox="0 0 1000 170" preserveAspectRatio="xMinYMid meet">
           <text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs" fontFamily="Unbounded, 'Unbounded Fallback', sans-serif" fontWeight="700" fontSize="190">
-            <tspan fill="#161614">ВАН</tspan><tspan fill="#2A1409">ЛАВ</tspan>
+            <tspan fill="#DFE4F6">ВАН</tspan><tspan fill="#C7D3FF">ЛАВ</tspan>
           </text>
         </svg>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Ванлав — студия разработки сайтов · Сочи</span>
+          <span>© {new Date().getFullYear()} Ванлав — разработка для бизнеса · Москва</span>
           <a href="#top">Наверх ↑</a>
         </div>
       </div>

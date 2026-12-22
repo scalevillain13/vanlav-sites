@@ -7,8 +7,8 @@ import HomeEffects from '@/components/HomeEffects';
 import { ARTICLES } from '@/lib/blog-content';
 import { abs, breadcrumbsLd, organizationLd, BRAND } from '@/lib/seo';
 
-const TITLE = 'Блог о сайтах для бизнеса: цены, заявки, SEO | Ванлав';
-const DESC = 'Практичные статьи для владельцев малого бизнеса: сколько стоит сайт, какой формат выбрать, почему нет заявок и как получать их в Telegram.';
+const TITLE = 'CRM, ИИ и сайты для бизнеса — блог студии | Ванлав';
+const DESC = 'Как внедрить CRM, проверить ответы ИИ, автоматизировать передачу заявок и выбрать сайт для компании. Разборы на примерах малого бизнеса.';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -34,7 +34,7 @@ export default function Blog() {
         <div className="svc-hero">
           <div>
             <span className="eyebrow">Блог</span>
-            <h1 className="tpl-h1" style={{ fontSize: 'clamp(32px,5vw,68px)' }}>О сайтах — простыми словами</h1>
+            <h1 className="tpl-h1" style={{ fontSize: 'clamp(32px,5vw,68px)' }}>ИТ для малого бизнеса</h1>
             <p className="svc-lead">{DESC}</p>
           </div>
         </div>

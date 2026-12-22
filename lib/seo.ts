@@ -5,20 +5,23 @@ import type { Article } from './blog-content';
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'http://localhost:3000')
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'https://vanlav-dev.fabulousbeak64.chatgpt.site')
 ).replace(/\/$/, '');
 
 export const BRAND = 'Ванлав';
 export const CITY = AUTHOR.city;
-export const abs = (path: string) => SITE_URL + (path.startsWith('/') ? path : '/' + path);
+export function abs(path: string) {
+  const url = new URL(path, SITE_URL);
+  if (!url.pathname.endsWith('/') && !url.pathname.split('/').pop()?.includes('.')) url.pathname += '/';
+  return url.href;
+}
 
-export const HOME_TITLE = `Разработка сайтов в ${CITY} под ключ — студия «${BRAND}»`;
-export const HOME_DESCRIPTION =
-  'Студия разработки сайтов: сайты с нуля на заказ, лендинги, визитки и многостраничные сайты под ключ, а также готовые сайты для бизнеса от 9 900 ₽. Уникальный дизайн, SEO, Telegram-боты. Сочи и вся Россия.';
-export const KEYWORDS = [
-  'разработка сайтов', 'создание сайтов', 'разработка сайтов Сочи', 'создание сайтов Сочи', 'сайт под ключ',
+export const HOME_TITLE = 'Разработка CRM, ИИ-ассистентов и сайтов в Москве | Ванлав';
+export const HOME_DESCRIPTION = 'Разрабатываю сайты и CRM-системы, создаю ИИ-ассистентов и Telegram-ботов. Автоматизация бизнеса в Москве и по всей России. Работаю по договору.';
+export const KEYWORDS = ['CRM-системы','ИИ-ассистенты','автоматизация бизнеса',
+  'разработка сайтов', 'создание сайтов', 'разработка сайтов Москва', 'создание сайтов Москва', 'сайт под ключ',
   'заказать сайт', 'сайт с нуля', 'сайт для бизнеса', 'лендинг на заказ', 'сайт-визитка', 'готовые сайты',
-  'веб-студия Сочи', 'SEO продвижение', 'Telegram-бот для заявок',
+  'веб-студия Москва', 'SEO продвижение', 'Telegram-бот для заявок',
 ];
 
 const ORG_ID = abs('/#organization');
@@ -29,21 +32,21 @@ export function organizationLd() {
     '@type': ['ProfessionalService', 'LocalBusiness'],
     '@id': ORG_ID,
     name: BRAND,
-    alternateName: ['Ванлав Сайты', 'Vanlav', 'Студия Ванлав'],
+    alternateName: ['Ванлав Разработка', 'Vanlav', 'Студия Ванлав'],
     description: HOME_DESCRIPTION,
     url: abs('/'),
     logo: abs('/icon-512.png'),
     image: abs('/og.jpg'),
     priceRange: '₽₽',
     currenciesAccepted: 'RUB',
-    address: { '@type': 'PostalAddress', addressLocality: CITY, addressRegion: 'Краснодарский край', addressCountry: 'RU' },
+    address: { '@type': 'PostalAddress', addressLocality: CITY, addressRegion: 'Москва', addressCountry: 'RU' },
     areaServed: [{ '@type': 'City', name: CITY }, { '@type': 'Country', name: 'Россия' }],
     founder: { '@type': 'Person', name: AUTHOR.name, jobTitle: 'Fullstack-разработчик', sameAs: [AUTHOR.githubUrl] },
     foundingDate: String(AUTHOR.startYear),
     telephone: CONTACT.phone,
     sameAs: [CONTACT.telegramUrl, AUTHOR.githubUrl],
     contactPoint: { '@type': 'ContactPoint', contactType: 'sales', url: CONTACT.telegramUrl, telephone: CONTACT.phone, availableLanguage: ['ru'] },
-    knowsAbout: ['Разработка сайтов', 'Веб-дизайн', 'SEO', 'Telegram-боты', 'Админ-панели', 'Веб-безопасность'],
+    knowsAbout: ['CRM-системы', 'ИИ-ассистенты', 'Автоматизация бизнес-процессов', 'Разработка сайтов', 'Веб-дизайн', 'SEO', 'Telegram-боты', 'Админ-панели', 'Веб-безопасность'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Услуги студии',
@@ -52,7 +55,7 @@ export function organizationLd() {
         ...SERVICES.map((s) => {
           const page = SERVICE_PAGES.find((p) => p.id === s.id);
           return {
-            '@type': 'Offer', price: s.from, priceCurrency: 'RUB',
+            '@type': 'Offer', price: s.from || undefined, priceCurrency: 'RUB',
             itemOffered: { '@type': 'Service', name: s.title, description: s.text, url: page ? abs('/uslugi/' + page.slug) : abs('/#services') },
           };
         }),
@@ -88,7 +91,12 @@ export function catalogLd() {
 }
 
 export function homeLd() {
-  return { '@context': 'https://schema.org', '@graph': [organizationLd(), websiteLd(), faqLd(HOME_FAQ), catalogLd()] };
+  return { '@context': 'https://schema.org', '@graph': [organizationLd(), websiteLd(), {
+    '@type':'WebPage', '@id':abs('/#home'), url:abs('/'), name:HOME_TITLE, description:HOME_DESCRIPTION,
+    isPartOf:{'@id':WEBSITE_ID}, about:{'@id':ORG_ID}, inLanguage:'ru-RU',
+    primaryImageOfPage:{'@type':'ImageObject',url:abs('/og.jpg'),width:1200,height:630},
+    hasPart: ['crm','ai','integration'].map((id)=>({'@type':'WebPageElement',name:SERVICES.find(s=>s.id===id)?.title,url:abs('/#'+id)}))
+  }, faqLd(HOME_FAQ), catalogLd()] };
 }
 
 export function serviceLd(opts: { name: string; description: string; path: string; price: number; faq: Faq[]; crumbs: { name: string; path: string }[] }) {
@@ -103,7 +111,7 @@ export function serviceLd(opts: { name: string; description: string; path: strin
         serviceType: opts.name,
         provider: { '@id': ORG_ID },
         areaServed: [{ '@type': 'City', name: CITY }, { '@type': 'Country', name: 'Россия' }],
-        offers: { '@type': 'Offer', price: opts.price, priceCurrency: 'RUB', url: abs(opts.path), availability: 'https://schema.org/InStock' },
+        offers: !opts.price ? undefined : { '@type': 'Offer', price: opts.price, priceCurrency: 'RUB', url: abs(opts.path), priceSpecification: {'@type':'PriceSpecification',minPrice:opts.price,priceCurrency:'RUB'} },
       },
       breadcrumbsLd(opts.crumbs),
       faqLd(opts.faq),

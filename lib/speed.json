@@ -1,40 +1,40 @@
 {
- "scores": {
-  "performance": 98,
-  "accessibility": 100,
-  "best-practices": 100,
-  "seo": 100
- },
- "vitals": {
-  "fcp": 0.57,
-  "lcp": 1.0,
-  "tbt": 0,
-  "cls": 0.0
- },
- "frames": [
-  {
-   "t": 417,
-   "src": "/speed/f0.webp"
+  "scores": {
+    "performance": 98,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
   },
-  {
-   "t": 833,
-   "src": "/speed/f1.webp"
+  "vitals": {
+    "fcp": 0.611035,
+    "lcp": 1.091035,
+    "tbt": 0,
+    "cls": 0.0006286522633744857
   },
-  {
-   "t": 1250,
-   "src": "/speed/f2.webp"
-  },
-  {
-   "t": 1666,
-   "src": "/speed/f3.webp"
-  },
-  {
-   "t": 2083,
-   "src": "/speed/f4.webp"
-  },
-  {
-   "t": 2499,
-   "src": "/speed/f5.webp"
-  }
- ]
+  "frames": [
+    {
+      "t": 375,
+      "src": "/speed/home-0.webp"
+    },
+    {
+      "t": 750,
+      "src": "/speed/home-1.webp"
+    },
+    {
+      "t": 1125,
+      "src": "/speed/home-2.webp"
+    },
+    {
+      "t": 1500,
+      "src": "/speed/home-3.webp"
+    },
+    {
+      "t": 1875,
+      "src": "/speed/home-4.webp"
+    },
+    {
+      "t": 2250,
+      "src": "/speed/home-5.webp"
+    }
+  ]
 }

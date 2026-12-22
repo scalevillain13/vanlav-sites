@@ -15,10 +15,10 @@ const METRICS = [
   { v: 8.3, label: 'меньше отказов', hint: 'уходов с первой страницы — сайты услуг, телефон', minus: true },
 ];
 const REASONS = [
-  { t: 'Больше посетителей', d: 'Яндекс и Google выше показывают быстрые, удобные с телефона сайты с понятной структурой.', icon: <><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></> },
-  { t: 'Больше заявок', d: 'Цены на виду, кнопка всегда под рукой, форма в два поля. Человек не ищет, как заказать.', icon: <><path d="M4 4h16v12H8l-4 4Z" /><path d="M8 9h8M8 12h5" /></> },
-  { t: 'Выше чек', d: 'Сайту, который выглядит дорого, доверяют — и спокойнее выбирают услугу подороже.', icon: <><path d="M3 17 9 11l4 4 8-8" /><path d="M15 7h6v6" /></> },
-  { t: 'Меньше потерь', d: 'Заявка приходит в Telegram за секунду — вы перезваниваете, пока клиент не ушёл к другим.', icon: <><path d="M21 4 10.5 14.5" /><path d="M21 4 14.5 21l-4-6.5L4 10.5z" /></> },
+  { t: 'Приём заявок', d: 'Сайт и бот собирают контакты, пожелания и удобное время для связи.', icon: <><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></> },
+  { t: 'Быстрый ответ', d: 'ИИ-ассистент ищет ответ в ваших документах и уточняет детали заказа.', icon: <><path d="M4 4h16v12H8l-4 4Z" /><path d="M8 9h8M8 12h5" /></> },
+  { t: 'Учёт сделок', d: 'Менеджер видит историю общения, бюджет и все задачи по сделке.', icon: <><path d="M3 17 9 11l4 4 8-8" /><path d="M15 7h6v6" /></> },
+  { t: 'Контроль сроков', d: 'Если клиент ждёт ответа, автоматизация напомнит ответственному сотруднику.', icon: <><path d="M21 4 10.5 14.5" /><path d="M21 4 14.5 21l-4-6.5L4 10.5z" /></> },
 ];
 const fmt = (n: number) => n.toFixed(1).replace('.', ',');
 
@@ -58,9 +58,9 @@ export default function Growth() {
       <div className="sec-head">
         <div>
           <span className="label">Результат</span>
-          <h2 id="growth-h" className="h2">Сайт, который продаёт, а не просто висит</h2>
+          <h2 id="growth-h" className="h2">От первого вопроса до сделки</h2>
         </div>
-        <p className="lead">Современный сайт — это продавец, который работает круглосуточно. Он приводит людей из поиска, убеждает и превращает посетителей в заявки.</p>
+        <p className="lead">Клиент пишет в чат или оставляет заявку. ИИ помогает с ответом, CRM сохраняет договорённости, а бот напоминает менеджеру о следующем шаге.</p>
       </div>
 
       <div className="gr-top">
@@ -70,12 +70,10 @@ export default function Growth() {
             <span className="gc-leg"><i className="o" />старый сайт <i className="n" />новый сайт</span>
           </div>
           <svg viewBox={`0 0 ${W} ${H}`} className="gc-svg" role="img" aria-label="Иллюстрация: после запуска нового сайта число заявок растёт, старый сайт остаётся на одном уровне">
-            <defs>
-              <linearGradient id="gc-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FF5A1F" stopOpacity=".38" /><stop offset="1" stopColor="#FF5A1F" stopOpacity="0" /></linearGradient>
-            </defs>
+
             {[0, 1, 2, 3].map((i) => <line key={i} x1={PAD} x2={W - PAD} y1={PAD + i * ((H - PAD * 2) / 3)} y2={PAD + i * ((H - PAD * 2) / 3)} className="gc-grid" />)}
             <line x1={launchX} x2={launchX} y1={PAD - 6} y2={H - PAD} className="gc-launch" />
-            <path d={pNew + ` L ${W - PAD} ${H - PAD} L ${PAD} ${H - PAD} Z`} className="gc-area" fill="url(#gc-fill)" />
+            <path d={pNew + ` L ${W - PAD} ${H - PAD} L ${PAD} ${H - PAD} Z`} className="gc-area" fill="#344BEE" fillOpacity=".08" />
             <path d={pOld} className="gc-old" pathLength={1} />
             <path d={pNew} className="gc-new" pathLength={1} />
             <circle cx={last[0]} cy={last[1]} r="6" className="gc-dot" />
@@ -85,7 +83,7 @@ export default function Growth() {
           <span className="gc-note hand" style={{ left: `calc(${(launchX / W) * 100}% + 10px)` }}>запустили новый сайт</span>
           <GlowArrow kind="curve" className="gc-arrow" />
           <Sparkle size={26} style={{ left: `calc(${(last[0] / W) * 100}% - 13px)`, top: `calc(${(last[1] / H) * 100}% + 18px)` }} />
-          <small className="gc-cap">Иллюстрация типичной динамики. Реальный рост зависит от ниши, рекламы и спроса.</small>
+          <small className="gc-cap">Пример графика для отчёта в CRM. Данные условные.</small>
         </div>
 
         <div className="gr-metrics">
@@ -111,7 +109,7 @@ export default function Growth() {
           </div>
         ))}
       </div>
-      <p className="gr-more">Подробнее: <a href="/blog/pochemu-sajt-ne-prinosit-zayavki">почему сайт не приносит заявки</a> · <a href="/blog/skolko-stoit-sajt-dlya-biznesa">сколько стоит сайт для бизнеса</a> · <a href="/blog/seo-dlya-malogo-biznesa">SEO для малого бизнеса</a></p>
+
     </section>
   );
 }

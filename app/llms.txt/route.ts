@@ -9,9 +9,9 @@ export const dynamic = 'force-static';
 
 export function GET() {
   const lines = [
-    '# Ванлав — студия разработки сайтов',
+    '# Ванлав — разработка для бизнеса',
     '',
-    `> Разработка сайтов для малого бизнеса с нуля и на готовой основе. ${AUTHOR.city} и вся Россия. Fullstack-разработчик ${AUTHOR.name}. Связь: Telegram ${CONTACT.telegram}, телефон ${CONTACT.phone}.`,
+    `> Сайты, CRM, ИИ-ассистенты, Telegram-боты и автоматизация. ${AUTHOR.city} и вся Россия. Fullstack-разработчик ${AUTHOR.name}. Связь: Telegram ${CONTACT.telegram}, телефон ${CONTACT.phone}.`,
     '',
     '## Услуги',
     ...SERVICES.map((s) => { const p = SERVICE_PAGES.find((x) => x.id === s.id); return `- [${s.title}](${abs('/uslugi/' + (p?.slug || ''))}): ${s.text} ${s.priceLabel}.`; }),

@@ -1,7 +1,7 @@
-import { SITES } from '@/lib/data';
+
 
 export default function Marquee() {
-  const words = SITES.map((s) => s.niche).concat(['Лендинги с нуля', 'Логотипы', 'SEO', 'Веб-безопасность', 'Админ-панели', 'Telegram-боты']);
+  const words = ['Сайты под ключ','CRM-системы','ИИ-ассистенты','Telegram-боты','Автоматизация','Интеграции по API','Админ-панели','Дизайн','SEO'];
   const run = words.concat(words);
   return (
     <div className="marquee" aria-hidden="true">

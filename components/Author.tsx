@@ -4,9 +4,15 @@ import { AUTHOR, CONTACT, SITES, SERVICES, EXPERIENCE, STACK } from '@/lib/data'
 import { ArrowUpRight } from './Icons';
 import { Doodle, Note } from './Doodle';
 
-const ROLES = ['Дизайн', 'Вёрстка и код', 'Тексты', 'SEO', 'Безопасность', 'Боты и админки'];
-const COLORS = ['#FF5A1F', '#FF7843', '#FF9A70', '#F1EEE7', '#C9C5BB', '#8E8A80'];
-const SKILLS = ['Сайты-визитки', 'Лендинги с нуля', 'Сайты на заказ', 'Дизайн сайтов', 'Логотипы', 'SEO', 'Веб-безопасность', 'Админ-панели', 'Telegram-боты'];
+const roles = [
+  ['Задача', 'Вы показываете, как работает команда. Я описываю процесс и фиксирую, что изменится после запуска.'],
+  ['Прототип', 'Рисую экраны и показываю путь клиента от первого обращения до оплаты. Вы проверяете сценарий до разработки.'],
+  ['Код', 'Собираю интерфейс и серверную часть, настраиваю права доступа и подключаю ваши сервисы.'],
+  ['Проверка', 'Проверяю проект на телефоне и компьютере, тестирую ошибки интеграций и повторные заявки.'],
+  ['Запуск', 'Переношу проект на хостинг, подключаю домен и вместе с вами провожу первую заявку.'],
+  ['Передача', 'Передаю код, доступы и инструкции. Показываю сотрудникам, как управлять системой.'],
+];
+const SKILLS = ['CRM-системы', 'ИИ-ассистенты', 'Автоматизация', 'Сайты на заказ', 'Дизайн сайтов', 'Логотипы', 'SEO', 'Веб-безопасность', 'Админ-панели', 'Telegram-боты'];
 
 function GithubIcon() {
   return (
@@ -20,7 +26,7 @@ export default function Author() {
   const rootRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const rigRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<SVGSVGElement>(null);
   const [seen, setSeen] = useState(false);
   const statRefs = useRef<(HTMLElement | null)[]>([]);
 
@@ -63,17 +69,18 @@ export default function Author() {
   const onLeave = () => { if (rigRef.current) rigRef.current.style.transform = 'none'; };
 
   const a = AUTHOR;
-  const C = 2 * Math.PI * 96, seg = C / ROLES.length;
+  const [role, setRole] = useState(0);
+  const C = 2 * Math.PI * 96, seg = C / roles.length;
   const chips = [
     { value: a.age + ' лет', label: 'возраст', x: '-2%', y: '12%', z: 120, acc: false },
     { value: a.experienceYears + ' года', label: 'в веб-разработке', x: '68%', y: '4%', z: 160, acc: true },
     { value: a.city, label: 'живу и работаю', x: '64%', y: '80%', z: 100, acc: false },
   ];
   const stats = [
-    { value: a.experienceYears, label: 'года в веб-разработке', color: '#FF5A1F' },
-    { value: a.age, label: 'лет', color: '#F1EEE7' },
-    { value: SITES.length, label: 'готовых шаблонов', color: '#F1EEE7' },
-    { value: SERVICES.length + 1, label: 'направлений услуг', color: '#F1EEE7' },
+    { value: a.experienceYears, label: 'года в веб-разработке', color: '#344BEE' },
+    { value: a.age, label: 'лет', color: '#101D42' },
+    { value: SITES.length, label: 'готовых шаблонов', color: '#101D42' },
+    { value: SERVICES.length, label: 'направлений услуг', color: '#101D42' },
   ];
   const ringText = `${a.name} • веб-разработчик • ${a.city} • студия Ванлав • `.toUpperCase();
 
@@ -84,11 +91,11 @@ export default function Author() {
           <div ref={stageRef} className="author-stage" onMouseMove={onMove} onMouseLeave={onLeave}>
             <div ref={rigRef} className="author-rig">
               <div className="o1" /><div className="o2" />
-              <div ref={ringRef} className="author-ring">
-                <svg viewBox="0 0 400 400" aria-hidden="true">
+              <div className="author-ring">
+                <svg ref={ringRef} viewBox="0 0 400 400" aria-hidden="true">
                   <defs><path id="vl-ring" d="M200,200 m-172,0 a172,172 0 1,1 344,0 a172,172 0 1,1 -344,0" /></defs>
                   <text><textPath href="#vl-ring">{ringText}</textPath></text>
-                  <circle cx="372" cy="200" r="7" fill="#FF5A1F" />
+                  <circle cx="372" cy="200" r="7" fill="#344BEE" />
                 </svg>
               </div>
               <div className="author-photo">
@@ -109,9 +116,9 @@ export default function Author() {
           <div className="author-text">
             <span className="label">Обо мне</span>
             <h2 className="author-h">Привет, я <span>{a.name}</span></h2>
-            <Note className="author-note hide-m" rot={-8} arrow="arrow" arrowStyle={{ width: 64, transform: 'scaleX(-1) rotate(20deg)' }}>это я делаю ваш сайт</Note>
-            <p className="author-bio">Мне {a.age} лет, живу в {a.city}, в веб-разработке {a.experienceYears} года. Начинал в 2022 с фронтенда, с 2024 освоил бэкенд и стал fullstack-разработчиком. Ванлав — моя студия разработки сайтов: делаю сайты с нуля на заказ и готовые решения, и всем в ней я занимаюсь один: дизайн, вёрстка, тексты, SEO, защита, запуск, а также админ-панели и Telegram-боты для заявок. Вы общаетесь напрямую с тем, кто делает ваш сайт.</p>
-            <p className="author-bio" style={{ color: 'var(--muted)' }}>Заодно этот сайт — моё небольшое портфолио: ниже стек, которым пользуюсь, и ссылка на GitHub с кодом.</p>
+            <Note className="author-note hide-m" rot={-8} arrow="arrow" arrowStyle={{ width: 64, transform: 'scaleX(-1) rotate(20deg)' }}>на связи лично</Note>
+            <p className="author-bio">Я из Москвы. Занимаюсь разработкой с 2022 года. Начинал с интерфейсов, затем перешёл к серверной части. Сейчас сам веду проект от дизайна сайта до настройки CRM, ботов и ИИ-ассистентов. Со мной вы обсуждаете и первый эскиз, и запуск.</p>
+            <p className="author-bio" style={{ color: 'var(--muted)' }}>На каждом этапе вы общаетесь со мной напрямую. Показываю результат небольшими частями, чтобы проверить решение до запуска.</p>
             <div className="skills">
               <span>Что делаю:</span>
               <div>
@@ -139,30 +146,29 @@ export default function Author() {
         </div>
 
         <div className="author-bottom">
-          <div className="card donut-card">
-            <div className="donut">
-              <svg viewBox="0 0 240 240" aria-hidden="true">
-                <circle cx="120" cy="120" r="96" fill="none" stroke="#1C1C19" strokeWidth="22" />
-                {ROLES.map((r, i) => (
-                  <circle key={r} className="seg" cx="120" cy="120" r="96" fill="none" stroke={COLORS[i]} strokeWidth="22"
-                    strokeDasharray={seen ? `${seg - 4} ${C}` : `0 ${C}`} strokeDashoffset={-i * seg} style={{ transitionDelay: i * 0.12 + 's' }} />
-                ))}
-              </svg>
-              <div className="c"><b>1</b><span>человек на всех этапах</span></div>
+          <div className="card lead-owner">
+            <h3>Кто ведёт проект</h3>
+            <div className="owner-body">
+              <div className="donut">
+                <svg viewBox="0 0 240 240" aria-hidden="true">
+                  {roles.map(([name],i)=><circle key={name} className="seg" cx="120" cy="120" r="96" fill="none"
+                    stroke={i===role?'var(--accent)':i<role?'#17ADA3':'#DAE3FC'} strokeWidth={i===role?26:15}
+                    strokeDasharray={seen ? `${seg - 5} ${C}` : `0 ${C}`} strokeDashoffset={-i*seg} />)}
+                </svg>
+                <div className="c"><strong>{a.name}</strong><small>на всех этапах</small></div>
+              </div>
+              <p key={role} aria-live="polite">{roles[role][1]}</p>
             </div>
-            <div className="roles">
-              <b>Кто делает ваш сайт</b>
-              {ROLES.map((r, i) => (
-                <div key={r}><span><i style={{ background: COLORS[i] }} />{r}</span><small>{a.name}</small></div>
-              ))}
+            <div className="role-options" role="group" aria-label="Этап проекта">
+              {roles.map(([name],i)=><button type="button" key={name} aria-pressed={i===role} onClick={()=>setRole(i)}>{name}</button>)}
             </div>
           </div>
           <div className="card timeline">
-            <div className="timeline-head"><b>{a.experienceYears} года в веб-разработке</b><span>{a.city}</span></div>
+            <div className="timeline-head"><b>{a.experienceYears} года в разработке</b><span>{a.city}</span></div>
             <div className="tl-bar"><div /></div>
             <div className="tl-years">
               {EXPERIENCE.map((e) => (
-                <div key={e.year}><b>{e.year}</b><small>{e.title}</small></div>
+                <div key={e.year}><b>{e.year}</b><small>{e.title}</small><p>{e.text}</p></div>
               ))}
             </div>
           </div>

@@ -5,7 +5,7 @@ import { Note } from './Doodle';
 import LazyVis from './LazyVis';
 import SPEED from '@/lib/speed.json';
 
-// Замер этой страницы в Google Lighthouse (десктоп): баллы, метрики и кадры загрузки — из отчёта.
+// Замер локальной сборки в Lighthouse (desktop). Скриншоты берём из отчёта.
 // Пороги «хорошо» — официальные значения Google для Core Web Vitals / Lighthouse.
 const LABELS: Record<string, string> = { performance: 'Производительность', accessibility: 'Доступность', 'best-practices': 'Лучшие практики', seo: 'SEO' };
 const VITALS = [
@@ -45,18 +45,18 @@ export default function Speed() {
           <span className="label">Скорость</span>
           <h2 className="h2">Скорость, которую можно проверить</h2>
         </div>
-        <p className="lead">Так эта страница проходит Google Lighthouse. Ваш сайт собираю по тем же правилам: картинки в WebP, шрифты без задержки, тяжёлое 3D — только когда оно нужно.</p>
+        <p className="lead">На первом экране сразу виден кадр с ноутбуком. Когда вы двигаете мышь или касаетесь страницы, загружается интерактивная 3D-модель.</p>
       </div>
 
       <div className="speed-grid">
         {scores.map(([k, v], i) => (
-          <div key={k} className="gauge" style={{ ['--i' as string]: i }}>
+          <div key={k} className="gauge" style={{ ['--i' as string]: i, ['--score' as string]: v >= 90 ? '#087B67' : v >= 50 ? '#98520F' : '#B32B41' }}>
             <div className="gauge-n">
               <svg viewBox="0 0 100 100" aria-hidden="true">
-                <defs><linearGradient id={'gg' + i} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8BF0B0" /><stop offset="1" stopColor="#2FB566" /></linearGradient></defs>
+
                 <circle className="track" cx="50" cy="50" r="44" />
                 <circle className="ticks" cx="50" cy="50" r="48.5" />
-                <circle className="val" cx="50" cy="50" r="44" stroke={`url(#gg${i})`} style={{ strokeDashoffset: seen ? 276.5 * (1 - v / 100) : 276.5 }} />
+                <circle className="val" cx="50" cy="50" r="44" stroke="var(--score)" style={{ strokeDashoffset: seen ? 276.5 * (1 - v / 100) : 276.5 }} />
               </svg>
               <b ref={(el) => { numRefs.current[i] = el; }}>{v}</b>
               <span className="pulse" aria-hidden="true" />
@@ -74,7 +74,7 @@ export default function Speed() {
           </div>
           {VITALS.map((m, i) => {
             const v = vit[m.key];
-            const pos = Math.max(1.5, (v / m.max) * 100);
+            const pos = Math.min(99, Math.max(1.5, (v / m.max) * 100));
             return (
               <div key={m.key} className="vital" style={{ ['--i' as string]: i }}>
                 <div><b>{m.name}</b><small>{m.hint}</small></div>
@@ -90,7 +90,7 @@ export default function Speed() {
         </div>
 
         <div className="film">
-          <div className="film-head"><span>Как загружается эта страница</span><small>кадры из отчёта Lighthouse</small></div>
+          <div className="film-head"><span>Загрузка главной страницы</span><small>кадры загрузки</small></div>
           <LazyVis className="film-strip" ariaHidden={false}>
             {SPEED.frames.map((f, i) => (
               <figure key={f.src} style={{ ['--i' as string]: i }}>
@@ -101,10 +101,10 @@ export default function Speed() {
             ))}
             <span className="playhead" aria-hidden="true" />
           </LazyVis>
-          <Note className="film-note hide-m" rot={-4}>меньше секунды — и всё на месте</Note>
+          <Note className="film-note hide-m" rot={-4}>сначала текст и кадр, потом 3D</Note>
         </div>
       </div>
-      <p className="speed-note">Замер десктопной версии этой страницы в Google Lighthouse.</p>
+      <p className="speed-note">Google Lighthouse, локальная сборка для компьютера. Результаты зависят от устройства и сети.</p>
     </section>
   );
 }

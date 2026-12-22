@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "check:seo": "node scripts/check-seo.mjs",
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "next build --webpack && node scripts/secure.mjs",
+    "start": "node preview.mjs",
     "previews": "node scripts/render-previews.mjs",
     "slices": "node scripts/slice-screens.mjs"
   },

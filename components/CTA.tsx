@@ -9,13 +9,13 @@ type Props = {
 };
 
 export default function CTA({
-  anchor = 'contact', title = 'Вашему бизнесу нужен сайт?', text = 'Разработаю сайт с нуля под вашу задачу или подберу готовое решение.',
+  anchor = 'contact', title = 'Обсудим проект?', text = 'Расскажите, что нужно разработать или автоматизировать. Предложу решение и оценю сроки.',
   button = 'Обсудить проект', presetTemplate = '', presetNiche = '',
 }: Props) {
   const empty = { name: '', contact: '', niche: presetNiche, comment: '', website: '' };
   const [form, setForm] = useState(empty);
   const [error, setError] = useState(false);
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent-bot' | 'sent-tg'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sent-tg'>('idle');
 
   const message = () =>
     ['Здравствуйте! Заявка с сайта студии Ванлав.', presetTemplate ? 'Шаблон: ' + presetTemplate : '',
@@ -28,22 +28,13 @@ export default function CTA({
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (!form.name.trim() || !form.contact.trim()) { setError(true); return; }
-    setStatus('sending');
-    try {
-      const r = await fetch('/api/lead', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, template: presetTemplate, page: typeof location !== 'undefined' ? location.pathname : '' }),
-      });
-      if (r.ok) { setStatus('sent-bot'); return; }
-    } catch {}
-    // Бот не настроен или недоступен — открываем Telegram с текстом заявки
-    try { await navigator.clipboard?.writeText(message()); } catch {}
-    window.open(tgLink, '_blank', 'noopener');
+    if (form.website) return;
+    window.open(tgLink, '_blank', 'noopener,noreferrer');
     setStatus('sent-tg');
   };
 
   const reset = () => { setForm(empty); setStatus('idle'); };
-  const sent = status === 'sent-bot' || status === 'sent-tg';
+  const sent = status === 'sent-tg';
 
   return (
     <section id={anchor} className="cta">
@@ -80,23 +71,13 @@ export default function CTA({
                 <input tabIndex={-1} autoComplete="off" value={form.website} onChange={set('website')} />
               </label>
               {error && <span className="form-err">Укажите имя и способ связи.</span>}
-              <button type="submit" className="cta-submit" disabled={status === 'sending'}>{status === 'sending' ? 'Отправляем…' : button}</button>
-              <span className="form-note">Отвечу в Telegram или перезвоню — обычно в течение дня.</span>
+              <button type="submit" className="cta-submit">{button}</button>
+              <span className="form-note">Текст откроется в Telegram для отправки. Не указывайте пароли и данные клиентов.</span>
             </form>
           ) : (
             <div className="sent">
               <span className="ok"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="#0C0C0B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
-              {status === 'sent-bot' ? (
-                <>
-                  <b>Заявка отправлена</b>
-                  <span>Спасибо! Я получил заявку и скоро свяжусь с вами. Если удобнее — напишите сразу в Telegram {CONTACT.telegram}.</span>
-                </>
-              ) : (
-                <>
-                  <b>Заявка готова</b>
-                  <span>Telegram открыт с текстом заявки. Если окно не открылось, текст уже скопирован — отправьте его на {CONTACT.telegram}.</span>
-                </>
-              )}
+              <b>Черновик готов</b><span>Проверьте текст в Telegram и нажмите «Отправить». Если чат не открылся, воспользуйтесь кнопкой ниже.</span>
               <div className="row">
                 <a href={tgLink} target="_blank" rel="noopener" className="btn btn-accent">Открыть Telegram</a>
                 <button type="button" onClick={reset} className="btn btn-outline">Новая заявка</button>

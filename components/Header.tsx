@@ -1,54 +1,49 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Logo from './Logo';
 import { CONTACT } from '@/lib/data';
 
 export default function Header({ base = '', ctaHref }: { base?: string; ctaHref?: string }) {
+  const menu = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    const onResize = () => { if (window.innerWidth >= 980) setOpen(false); };
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+    const wide = matchMedia('(min-width: 980px)');
+    const closeOnResize = () => { if (wide.matches) menu.current?.close(); };
+    wide.addEventListener('change', closeOnResize);
+    return () => wide.removeEventListener('change', closeOnResize);
   }, []);
-  // пока открыто меню, страница под ним не скроллится (блокируем на <html>: так работает и в iOS Safari)
-  useEffect(() => {
-    const el = document.documentElement;
-    el.classList.toggle('menu-open', open);
-    return () => el.classList.remove('menu-open');
-  }, [open]);
 
   const links = [
-    { label: 'Каталог', href: base + '#catalog' },
-    { label: 'Услуги', href: base + '#services' },
-    { label: 'Как это работает', href: base + '#process' },
-    { label: 'Цены', href: base + '#pricing' },
-    { label: 'Обо мне', href: base + '#about' },
+    ['Решения', 'solutions'], ['Услуги', 'services'], ['Кейсы', 'shots'],
+    ['Обо мне', 'about'], ['Отзывы', 'reviews'], ['Документы', 'docs'],
   ];
   const cta = ctaHref || base + '#contact';
-  // снимаем блокировку сразу, до перехода по якорю — иначе браузер не сможет прокрутить к секции
-  const close = () => { document.documentElement.classList.remove('menu-open'); setOpen(false); };
+  const close = () => menu.current?.close();
 
   return (
     <header className="header">
       <div className="container header-row">
-        <a href={base || '#top'} onClick={close} className="logo" aria-label="Ванлав — на главную"><Logo /></a>
+        <a href={base || '#top'} className="logo" aria-label="Ванлав — на главную"><Logo /></a>
         <nav className="nav-pill" aria-label="Основное меню">
-          {links.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
+          {links.map(([label, id]) => <a key={id} href={base + '#' + id}>{label}</a>)}
         </nav>
-        <a href={cta} className="btn btn-accent header-cta">Заказать сайт <span>→</span></a>
-        <button type="button" onClick={() => setOpen((o) => !o)} aria-label="Меню" aria-expanded={open} className={'burger' + (open ? ' open' : '')}>
-          <span style={{ position: 'relative', width: 18, height: 12, display: 'block', background: 'none' }}>
-            <span className="b1" /><span className="b2" />
-          </span>
+        <a href={cta} className="btn btn-accent header-cta">Обсудить проект</a>
+        <button type="button" onClick={() => { menu.current?.showModal(); setOpen(true); }}
+          aria-label="Меню" aria-expanded={open} aria-haspopup="dialog" aria-controls="mobile-nav" className="burger">
+          <span style={{ position:'relative', width:18, height:12 }}><span className="b1"/><span className="b2"/></span>
         </button>
       </div>
-      {open && (
-        <div className="mobile-menu">
-          {links.map((l) => <a key={l.href} href={l.href} onClick={close} className="mm-link">{l.label}<span>↗</span></a>)}
-          <a href={cta} onClick={close} className="btn btn-accent mm-cta">Заказать сайт</a>
-          <a href={CONTACT.telegramUrl} target="_blank" rel="noopener" className="mm-tg">Telegram {CONTACT.telegram}</a>
+      <dialog ref={menu} className="mobile-menu" id="mobile-nav" aria-label="Меню" onClose={() => setOpen(false)}>
+        <div className="header-row">
+          <a href={base || '#top'} onClick={close} className="logo"><Logo /></a>
+          <button type="button" aria-label="Закрыть меню" onClick={close} className="burger open" autoFocus>
+            <span style={{ position:'relative', width:18, height:12 }}><span className="b1"/><span className="b2"/></span>
+          </button>
         </div>
-      )}
+        {links.map(([label,id]) => <a key={id} href={base+'#'+id} onClick={close} className="mm-link">{label}</a>)}
+        <a href={cta} onClick={close} className="btn btn-accent mm-cta">Обсудить проект</a>
+        <a href={CONTACT.telegramUrl} onClick={close} target="_blank" rel="noopener noreferrer" className="mm-tg">Telegram {CONTACT.telegram}</a>
+      </dialog>
     </header>
   );
 }

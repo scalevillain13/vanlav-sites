@@ -4,6 +4,7 @@ import './fonts';
 import './globals.css';
 import './sections.css';
 import './glow.css';
+import './studio.css';
 import YandexMetrika from '@/components/YandexMetrika';
 import LazyFonts from '@/components/LazyFonts';
 import { BRAND, HOME_DESCRIPTION, HOME_TITLE, KEYWORDS, SITE_URL } from '@/lib/seo';
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     url: '/',
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: `${BRAND} — студия разработки сайтов` }],
+    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: `${BRAND} — разработка для бизнеса` }],
   },
   twitter: { card: 'summary_large_image', title: HOME_TITLE, description: HOME_DESCRIPTION, images: ['/og.jpg'] },
   icons: {
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0C0C0B',
+  themeColor: '#F4F7FF',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -105,7 +105,7 @@ export default async function TemplatePage({ params }: Params) {
             <div className="incl">
               {PRICES.ready.features.map((f) => (
                 <div key={f}>
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ flex: 'none' }} aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="#FF5A1F" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ flex: 'none' }} aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   <span>{f}</span>
                 </div>
               ))}

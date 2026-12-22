@@ -3,13 +3,13 @@ import { BRAND } from '@/lib/seo';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${BRAND} — студия разработки сайтов`,
+    name: `${BRAND} — разработка для бизнеса`,
     short_name: BRAND,
-    description: 'Разработка сайтов с нуля на заказ и готовые сайты для бизнеса',
+    description: 'Разработка сайтов, CRM-систем, ИИ-ассистентов и ботов',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0C0C0B',
-    theme_color: '#0C0C0B',
+    background_color: '#F4F7FF',
+    theme_color: '#F4F7FF',
     lang: 'ru',
     icons: [
       { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
@@ -17,3 +17,4 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
   };
 }
+export const dynamic = 'force-static';

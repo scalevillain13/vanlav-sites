@@ -3,8 +3,9 @@ import { SITE_URL, abs } from '@/lib/seo';
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [{ userAgent: '*', allow: '/', disallow: ['/api/', '/templates/*/demo'] }],
+    rules: [{ userAgent: '*', allow: '/', disallow: ['/api/'] }],
     sitemap: abs('/sitemap.xml'),
     host: SITE_URL,
   };
 }
+export const dynamic = 'force-static';

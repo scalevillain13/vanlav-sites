@@ -1,7 +1,7 @@
 'use client';
-import Link from 'next/link';
+import { works } from '@/lib/portfolio';
 import { useEffect, useRef } from 'react';
-import { SITES } from '@/lib/data';
+import { SCREEN_SITES as SITES } from '@/lib/data';
 import { Doodle, Note } from './Doodle';
 import { ArrowUpRight } from './Icons';
 import { Brackets } from './Glow';
@@ -18,13 +18,13 @@ const FEATURES: Record<string, { lead: string; items: string[]; note: string }> 
     items: ['Направления с прайсом', 'Подбор ухода за 3 вопроса', 'Слайдер «до и после»', 'Абонементы', 'Онлайн-запись: процедура, мастер, дата'],
     note: 'квиз сам подбирает процедуру',
   },
-  napor: {
-    lead: 'Аварийная сантехника. Строгий «инженерный» стиль и всё, чтобы вызвать мастера за минуту.',
-    items: ['Интерактивный план квартиры', 'Цены до выезда мастера', 'Мастера и оборудование', 'Гарантийный талон', 'Зона выезда на карте'],
-    note: 'нажимаешь на точку — видишь цену',
+  yoom: {
+    lead:'Платформа для подбора новостроек. Покупатель может изучить каталог или оставить запрос на подбор квартиры.',
+    items:['Галерея жилых комплексов','Фильтры и цены','Планировки квартир','Подбор по районам'],
+    note:'карточки можно крутить',
   },
 };
-const ORDER = ['briz', 'lume', 'napor'];
+const ORDER = ['yoom', 'briz', 'lume'];
 
 export default function Shots() {
   const rootRef = useRef<HTMLElement>(null);
@@ -43,7 +43,7 @@ export default function Shots() {
       <div className="sec-head">
         <div>
           <span className="label">Портфолио</span>
-          <h2 id="shots-h" className="h2">Живые сайты крупным планом</h2>
+          <h2 id="shots-h" className="h2">Мои проекты и кейсы</h2>
         </div>
         <p className="lead">Три сайта, которые уже работают. Окна прокручиваются сами — наведите курсор, чтобы остановить и рассмотреть.</p>
       </div>
@@ -51,6 +51,7 @@ export default function Shots() {
       <div className="live-list">
         {sites.map((s, i) => {
           const f = FEATURES[s.id];
+          const work = works.find(w=>w.id===s.id)!;
           const dur = Math.round(((s.imageH || 4000) / 1280) * 5.2);
           return (
             <article key={s.id} className={'live-row' + (i % 2 ? ' flip' : '')}>
@@ -64,7 +65,7 @@ export default function Shots() {
                 <div className="lw-view" style={{ ['--dur' as string]: dur + 's', ['--bg' as string]: s.preview.bg }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <picture>
-                    <source media="(max-width: 760px)" srcSet={s.image.replace(/full\.jpe?g$/, 'full-sm.webp')} />
+                    <source media="(max-width: 760px)" srcSet={s.image.replace(/full\.(?:jpe?g|webp)$/, 'full-sm.webp')} />
                     <img src={s.image.replace(/\.jpe?g$/, '.webp')} alt={`${s.title} — сайт целиком`} width={1280} height={s.imageH} loading="lazy" decoding="async" />
                   </picture>
                 </div>
@@ -76,9 +77,11 @@ export default function Shots() {
                 <h3>{s.title}</h3>
                 <p>{f.lead}</p>
                 <ul>{f.items.map((it, k) => <li key={it}><Doodle kind="check" delay={k * 0.08} />{it}</li>)}</ul>
-                <div className="lw-act">
+                <details className="case-details"><summary>Разбор проекта</summary>
+                  <p><b>Задача. </b>{work.goal}</p><p><b>Решение. </b>{work.solution}</p><p><b>Результат. </b>{work.outcome}</p>
+                </details><div className="lw-act">
                   <a href={s.demoUrl} target="_blank" rel="noopener" className="btn btn-accent btn-icon">Открыть сайт <span className="ic"><ArrowUpRight /></span></a>
-                  <Link href={s.url} className="btn btn-outline">Подробнее</Link>
+                  <a className="btn btn-outline" href="#contact">Обсудить проект</a>
                 </div>
               </div>
             </article>

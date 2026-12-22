@@ -20,9 +20,11 @@ export default function SitePreview({ site, eager = false, thumb = false }: { si
     const h = (useCover ? site.coverH : site.imageH) || 800;
     return (
       <div style={{ width: '100%', background: p.bg, overflow: 'hidden' }}>
+        <picture>
+        {site.image && <source media="(max-width: 640px)" srcSet={site.image.replace('full.webp',thumb?'thumb.webp':'full-sm.webp')}/>}
         <Image src={src} alt={alt} width={1280} height={h}
           sizes={thumb ? '(max-width: 700px) 100vw, 440px' : '(max-width: 1400px) 100vw, 1280px'}
-          loading={eager ? 'eager' : 'lazy'} fetchPriority={eager && !thumb ? 'high' : 'auto'} quality={78} style={{ display: 'block', width: '100%', height: 'auto' }} />
+          loading={eager ? 'eager' : 'lazy'} fetchPriority={eager && !thumb ? 'high' : 'auto'} quality={78} style={{ display: 'block', width: '100%', height: 'auto' }} /></picture>
       </div>
     );
   }
@@ -40,7 +42,6 @@ export default function SitePreview({ site, eager = false, thumb = false }: { si
   const btnRadius = serif ? '0' : p.upper ? '0.3cqw' : '10cqw';
   const panelRadius = serif ? '0' : '1.4cqw';
   const cardRadius = serif ? '0' : p.upper ? '0.3cqw' : '0.7cqw';
-  const hatch = dark(p.panel) ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)';
   const fieldBg = dark(p.accent) ? 'rgba(255,255,255,0.92)' : 'rgba(255,255,255,0.7)';
   const sendBg = dark(p.accent) ? '#FFFFFF' : '#111111';
   const sendInk = dark(p.accent) ? '#111111' : '#FFFFFF';
@@ -81,7 +82,6 @@ export default function SitePreview({ site, eager = false, thumb = false }: { si
             </div>
           </div>
           <div style={{ position: 'relative', minHeight: '34cqw', borderRadius: panelRadius, background: p.panel, color: p.panelInk, overflow: 'hidden', padding: '2.6cqw', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-            <div style={{ position: 'absolute', inset: 0, backgroundImage: `repeating-linear-gradient(135deg, ${hatch} 0 1px, transparent 1px 1.3cqw)` }} />
             <span style={{ position: 'relative', fontSize: '1cqw', letterSpacing: '0.12em', textTransform: 'uppercase', fontWeight: 600 }}>{p.panelLabel}</span>
             <div style={{ position: 'relative' }}>
               <div style={{ fontFamily: headFont, fontSize: '10.5cqw', fontWeight: 700, lineHeight: 0.9, letterSpacing: '-0.05em' }}>{p.badge}</div>

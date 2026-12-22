@@ -6,18 +6,19 @@ import { NICHES } from '@/lib/niche-content';
 import { ARTICLES } from '@/lib/blog-content';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+
   return [
-    { url: abs('/'), lastModified: now, changeFrequency: 'weekly', priority: 1 },
-    { url: abs('/uslugi'), lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    ...SERVICE_PAGES.map((p) => ({ url: abs('/uslugi/' + p.slug), lastModified: now, changeFrequency: 'monthly' as const, priority: 0.8 })),
-    { url: abs('/sajt-dlya'), lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
-    ...NICHES.map((n) => ({ url: abs('/sajt-dlya/' + n.slug), lastModified: now, changeFrequency: 'monthly' as const, priority: 0.8 })),
-    { url: abs('/blog'), lastModified: now, changeFrequency: 'weekly', priority: 0.6 },
+    { url: abs('/'), images:[abs('/og.jpg')], changeFrequency: 'weekly', priority: 1 },
+    { url: abs('/uslugi'), changeFrequency: 'monthly', priority: 0.9 },
+    ...SERVICE_PAGES.map((p) => ({ url: abs('/uslugi/' + p.slug), changeFrequency: 'monthly' as const, priority: 0.8 })),
+    { url: abs('/sajt-dlya'), changeFrequency: 'monthly', priority: 0.85 },
+    ...NICHES.map((n) => ({ url: abs('/sajt-dlya/' + n.slug), changeFrequency: 'monthly' as const, priority: 0.8 })),
+    { url: abs('/blog'), changeFrequency: 'weekly', priority: 0.6 },
     ...ARTICLES.map((a) => ({ url: abs('/blog/' + a.slug), lastModified: new Date(a.date), changeFrequency: 'yearly' as const, priority: 0.6 })),
     ...SITES.map((s) => ({
-      url: abs(s.url), lastModified: now, changeFrequency: 'monthly' as const, priority: s.live ? 0.7 : 0.5,
+      url: abs(s.url), changeFrequency: 'monthly' as const, priority: s.live ? 0.7 : 0.5,
       images: s.cover || s.image ? [abs(s.cover || s.image)] : undefined,
     })),
   ];
 }
+export const dynamic = 'force-static';

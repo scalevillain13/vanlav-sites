@@ -10,17 +10,17 @@ import LazyVis from './LazyVis';
  */
 const STEPS = [
   { title: 'Пишете мне', text: `В Telegram ${CONTACT.telegram} или через форму. Обсуждаем задачу, сроки и бюджет — бесплатно и без обязательств.` },
-  { title: 'Выбираем путь', text: 'Готовый сайт из каталога — быстрее и дешевле. Или дизайн с нуля — полностью под вашу компанию.' },
-  { title: 'Собираю сайт', text: 'Ставлю ваш логотип, цвета, фото, услуги, цены и контакты. Показываю промежуточный результат.' },
-  { title: 'Запускаем', text: 'Подключаю домен, Яндекс и Google, настраиваю заявки в Telegram. Сайт начинает работать.' },
+  { title: 'Выбираем путь', text: 'Смотрим, чем пользуется команда. Решаем, где достаточно интеграции, а где стоит разработать новый сервис.' },
+  { title: 'Собираю прототип', text: 'Показываю рабочий сценарий на ваших примерах. Вместе проверяем интерфейс и то, как передаются данные.' },
+  { title: 'Запускаем', text: 'Переношу данные, подключаю сервисы, проверяю права сотрудников. Передаю доступы и показываю команде, как всё работает.' },
 ];
-const TAGS = ['Название', 'Логотип', 'Фото', 'Услуги', 'Цены', 'Контакты', 'Цвета'];
+const TAGS = ['Клиенты', 'Статусы', 'Заявки', 'Права', 'Чат', 'Источники', 'Отчёты'];
 
 function Chat() {
   return (
     <div className="pv pv-chat" aria-hidden="true">
-      <div className="bub in">Здравствуйте! Нужен сайт для клининга, сколько стоит?</div>
-      <div className="bub out">Привет! Покажу пару вариантов и назову цену</div>
+      <div className="bub in">Заявки из чата теряются. Можно связать его с CRM?</div>
+      <div className="bub out">Да. В какой CRM сейчас работаете?</div>
       <div className="bub in typing"><i /><i /><i /></div>
     </div>
   );
@@ -37,17 +37,17 @@ function Paths() {
       <div className="fk-ways">
         <div className="way">
           <div className="w-thumbs">
-            {['briz', 'lume', 'napor'].map((id) => <img key={id} src={`/sites/${id}/thumb.webp`} alt="" width={320} height={180} loading="lazy" decoding="async" />)}
+            {['briz', 'lume', 'yoom'].map((id) => <img key={id} src={`/sites/${id}/thumb.webp`} alt="" width={320} height={180} loading="lazy" decoding="async" />)}
           </div>
-          <b>Готовый сайт</b>
-          <small>из каталога · от 9 900 ₽</small>
-          <em>быстрее и дешевле</em>
+          <b>Интеграция</b>
+          <small>с текущей системой</small>
+          <em>сохраняем данные</em>
         </div>
         <div className="way">
           <div className="w-wire"><i className="n" /><i className="h" /><i className="h s" /><span><i /><i /><i /></span></div>
           <b>С нуля</b>
-          <small>свой дизайн · от 19 900 ₽</small>
-          <em>уникально под вас</em>
+          <small>новый сервис</small>
+          <em>под ваш процесс</em>
         </div>
       </div>
     </div>
@@ -68,9 +68,9 @@ function Build() {
 function Launch() {
   return (
     <div className="pv pv-launch" aria-hidden="true">
-      <div className="url"><span className="lock" /><span className="typed">ваш-сайт.ru</span><i className="caret" /></div>
-      <div className="ok"><Doodle kind="check" /> Сайт в сети</div>
-      <div className="tgping"><i />Новая заявка с сайта</div>
+      <div className="url"><span className="lock" /><span className="typed">crm.ваш-домен.ru</span><i className="caret" /></div>
+      <div className="ok"><Doodle kind="check" /> Система запущена</div>
+      <div className="tgping"><i />Сделка создана в CRM</div>
       <Doodle kind="burst" className="b1" />
       <Doodle kind="sparkle" className="b2" />
       <Doodle kind="star" className="b3" />
@@ -147,7 +147,7 @@ export default function Process() {
           <span className="label">Процесс</span>
           <h2 id="proc-h" className="h2">Как это работает</h2>
         </div>
-        <p className="lead">Четыре шага от первого сообщения до заявок с нового сайта. Вы всегда знаете, что сейчас происходит.</p>
+        <p className="lead">Сначала разберём одну реальную задачу. Например, как передать обращение из чата в CRM и назначить ответственного.</p>
       </div>
 
       <div className="proc-track">
