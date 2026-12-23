@@ -70,20 +70,16 @@ html:has(dialog.mobile-menu[open]) {overflow:hidden;overscroll-behavior:none}
 .lab .lab-action:hover{background:var(--accent-hover);color:white}
 .lab .lab-action{padding:12px 20px;font-size:15px;border-radius:100px}
 .lab small{display:block;color:var(--muted);font-size:14px}
-.lab-head,.deal-line,.run-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lab-head,.run-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .lab-head{padding-bottom:16px;justify-content:space-between;gap:6px;border-bottom:1px solid var(--line)}
 .lab-head b{font-size:17px}
 .lab-head>span{font-size:14px;color:var(--muted)}
-.deal-line{margin:24px 0}
-.deal-line>span{width:48px;height:48px;display:grid;place-items:center;background:var(--text);color:white;border-radius:50%;font-weight:600}
-.deal-line b{font-size:20px;letter-spacing:-.02em}
-.deal-stages{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.deal-stages button{padding:6px 2px}
-.deal-stages .done{background:#d3f5e9;border-color:#b3e8d6;color:#146451}
+.crm-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:20px 0}
+.crm-options button{padding:7px 3px;font-size:clamp(12px,1.1vw,15px)}
+.crm-launch .lab-action{display:inline-flex;font-weight:600;text-decoration:none}
+.crm-launch .deal-task small{margin-top:5px}
 .deal-task{background:var(--bg);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:16px;margin:16px 0 24px}
 .deal-task b{display:block;margin-top:4px}
-.deal-status{font-size:15px;margin-top:20px}
-.deal-status:before{content:'✓';margin-right:8px;color:#08765e}
 .ask{display:flex;gap:6px;flex-wrap:wrap;margin-top:24px}
 .ask button{border-radius:24px}
 .chat-log{display:flex;flex-direction:column;gap:18px;margin-block:22px;min-height:226px}
@@ -116,7 +112,7 @@ html:has(dialog.mobile-menu[open]) {overflow:hidden;overscroll-behavior:none}
  .lab{padding:15px}
  .lab-head b{font-size:16px}
  .lab-head span,.lab small{font-size:13px}
- .deal-stages button{font-size:13px}
+ .crm-options button{font-size:clamp(11px,3.3vw,14px)}
  .solution-price{justify-content:space-between;gap:10px}
  .solution-price strong{font-size:19px}
  .solution-price .btn{padding:10px 14px;font-size:14px}

@@ -1,10 +1,7 @@
 import type React from 'react';
-import { preload } from 'react-dom';
-import Devices3D from './Devices3D';
-import { AUTHOR, SCREEN_SITES } from '@/lib/data';
+import StudioPad from './StudioPad';
+import { AUTHOR } from '@/lib/data';
 import { ArrowRight } from './Icons';
-import { Doodle, Note } from './Doodle';
-import { Orbit, Sparkles } from './Glow';
 
 const ic = (d: React.ReactNode) => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>;
 const TRUST: [React.ReactNode, string][] = [
@@ -14,9 +11,6 @@ const TRUST: [React.ReactNode, string][] = [
 ];
 
 export default function Hero() {
-  // постер 3D-сцены — самый крупный элемент первого экрана (LCP): грузим с высоким приоритетом
-  preload('/brand/hero-poster-m.webp', { as: 'image', fetchPriority: 'high', media: '(max-width: 799px)' });
-  preload('/brand/hero-poster.webp', { as: 'image', fetchPriority: 'high', media: '(min-width: 800px)' });
 
   return (
     <section id="top" className="hero">
@@ -51,17 +45,7 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="hero-stage">
-            <Devices3D mode="hero" sites={SCREEN_SITES} startId="briz" priority
-              poster={{ desktop: '/brand/hero-poster.webp', mobile: '/brand/hero-poster-m.webp', alt: '3D-ноутбук с проектами студии Ванлав' }} />
-            <Note className="hero-note hide-m" rot={-7} arrow="arrow" arrowStyle={{ width: 70, transform: 'rotate(-75deg) scaleY(-1)' }}>проекты листаются<br />прямо на экране</Note>
-            <Orbit className="hero-orbit" />
-            <Sparkles className="hero-sparkles" items={[[6, 14, 18], [97, 4, 24], [99, 62, 14, true], [3, 58, 20], [42, 1, 12, true], [74, 98, 16]]} />
-            <a href="#shots" className="hero-float">
-              <span className="t"><b>Мои проекты</b><small>Форма, yoom.pro, Lumé и Бриз</small></span>
-              <span className="p">Портфолио</span>
-            </a>
-          </div>
+          <StudioPad />
         </div>
 
         <div className="trust">

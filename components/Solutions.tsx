@@ -5,29 +5,7 @@ import { SERVICES } from '@/lib/data';
 import { Note } from './Doodle';
 import { Brackets } from './Glow';
 
-const stages = [
-  { title: 'Заявка', event: 'Анна оставила заявку на сайте', task: 'Позвонить и уточнить размеры', when:'Сегодня, 12:00', button:'Согласовать замер' },
-  { title: 'Замер', event: 'Клиент подтвердил дату замера', task: 'Внести размеры и выбрать фасады', when:'Завтра, 15:00', button:'Подготовить смету' },
-  { title: 'Смета', event: 'Смета на 185 000 ₽ отправлена', task: 'Согласовать проект с Анной', when:'В пятницу, 11:00', button:'Подтвердить заказ' },
-  { title: 'Заказ', event: 'Проект согласован', task: 'Передать чертёж в производство', when:'После предоплаты', button:'Начать заново' },
-];
-
-function Deal(){
-  const [step, setStep] = useState(0);
-  const stage = stages[step];
-  return <div className="lab deal">
-    <div className="lab-head"><b>Мебельная мастерская</b><span>Демо CRM</span></div>
-    <div className="deal-line"><span>АК</span><div><b>Кухня для Анны</b><small>Угловая · 3,2 × 1,8 м</small></div></div>
-    <div className="deal-stages" role="group" aria-label="Этап сделки">
-      {stages.map((s,i)=><button type="button" key={s.title} aria-pressed={i===step} className={i<step?'done':''} onClick={()=>setStep(i)}>{s.title}</button>)}
-    </div>
-    <div key={step} className="lab-update" aria-live="polite">
-      <p className="deal-status">{stage.event}</p>
-      <div className="deal-task"><small>Задача менеджера · {stage.when}</small><b>{stage.task}</b></div>
-    </div>
-    <button className="lab-action" type="button" onClick={()=>setStep((step+1)%stages.length)}>{stage.button}</button>
-  </div>
-}
+import { Deal, Workflow } from './BusinessDemos';
 
 const prompts = [
   ['Цена замера', 'Сколько стоит замер кухни?', 'В пределах МКАД замер стоит 1 500 ₽. При заказе кухни вычтем эту сумму из стоимости. Подобрать удобную дату?', 'Прайс мастерской · Замер'],
@@ -49,33 +27,11 @@ function Copilot(){
   </div>
 }
 
-const events=[
-  ['Форма на сайте','Анна отправила заявку на замер'],
-  ['Проверка контакта','Поиск совпадения по телефону'],
-  ['Карточка в CRM','Создание сделки и задачи на звонок'],
-  ['Telegram','Уведомление менеджеру со ссылкой'],
-];
-function Workflow(){
-  const [repeat,setRepeat]=useState(false);
-  const [run,setRun]=useState(0);
-  return <div className="lab chain">
-    <div className="lab-head"><b>Обработка заявки</b><span>Демо сценария</span></div>
-    <label className="lab-check"><input type="checkbox" checked={repeat} onChange={e=>{setRepeat(e.target.checked);setRun(0)}}/>Клиент уже есть в базе</label>
-    <ol key={run} className={run?'launched':''} aria-live="polite">
-      {events.map(([name,note],i)=><li key={name} style={{animationDelay:i*0.32+'s'}}>
-        <i aria-hidden="true">{run?'✓':'·'}</i><span><b>{name}</b><small>{i===2 && repeat?'Новая задача в существующей сделке':note}</small></span>
-      </li>)}
-    </ol>
-    <div className="run-line"><button className="lab-action" type="button" onClick={()=>setRun(run+1)}>{run?'Повторить':'Запустить демо'}</button>
-    {run>0 && <small key={run} className="run-result" role="status">{repeat?'Сделка обновлена без дубля':'Сделка создана'}</small>}</div>
-  </div>
-}
-
 const solutions = [
   {id:'crm',title:'CRM под ваш отдел продаж', Demo:Deal,
    intro:'Когда заявки приходят с сайта, из чата и по телефону, менеджеру приходится собирать историю по частям. В CRM у каждого обращения есть ответственный, статус и следующий шаг.',
    more:'Опишем этапы сделки, настроим права для сотрудников и отчёт для руководителя. Покажу, как найти просроченные задачи и понять, где останавливаются продажи.',
-   scope:'В базовой версии — одна воронка, карточки клиентов, задачи и подключение формы. Миграцию старой базы и сложные отчёты оценю отдельно.', note:'проведите сделку по этапам'},
+   scope:'В базовой версии — одна воронка, карточки клиентов, задачи и подключение формы. Миграцию старой базы и сложные отчёты оценю отдельно.', note:'попробуйте сами'},
   {id:'ai',title:'ИИ-ассистент для клиентов',Demo:Copilot,
    intro:'Ассистент отвечает на вопросы о ценах, сроках и услугах в чате на сайте или в Telegram. Для ответов он ищет информацию в вашем каталоге и инструкциях.',
    more:'Согласуем, какие вопросы можно закрывать автоматически, а какие нужно передать человеку. На примерах реальных диалогов проверим точность и настроим поведение при нехватке данных.',
@@ -83,13 +39,13 @@ const solutions = [
   {id:'integration',title:'Автоматизация рутины',Demo:Workflow,
    intro:'Если менеджер вручную копирует телефон в CRM и пишет коллегам о каждом заказе, часть этой работы можно передать сервисам. Начнём с одной повторяющейся операции.',
    more:'Свяжу системы по API, задам правила для повторных заявок и настрою журнал событий. Если сервис недоступен, сценарий повторит запрос и предупредит ответственного о сбое.',
-   scope:'Базовая цена включает один сценарий между двумя сервисами, проверку данных и тестовый запуск. Для нескольких каналов составлю отдельную смету.',note:'сравните новую и повторную заявку'},
+   scope:'Базовая цена включает один сценарий между двумя сервисами, проверку данных и тестовый запуск. Для нескольких каналов составлю отдельную смету.',note:'отправьте заявку дважды'},
 ];
 
 export default function Solutions(){
   return <section id="solutions" className="section solutions">
     <div className="sec-head"><div><span className="label">Решения для бизнеса</span><h2 className="h2">Как это работает на практике</h2></div>
-      <p className="lead">Три интерактивных примера для мебельной мастерской. Можно попробовать каждый сценарий на учебных данных.</p>
+      <p className="lead">Попробуйте CRM для своей сферы, задайте вопрос ассистенту и запустите обработку заявки на учебных данных.</p>
     </div>
     {solutions.map(({id,title,intro,more,scope,note,Demo})=>{
       const service=SERVICES.find(s=>s.id===id)!;
