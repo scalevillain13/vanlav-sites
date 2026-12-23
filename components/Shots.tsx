@@ -35,15 +35,12 @@ const FEATURES: Record<string, { lead: string; items: string[]; note: string }> 
     note:'карточки можно крутить',
   },
 };
-const journal = {
-  id: 'journal', title: 'Journal', niche: 'Образование · Концепт',
-  url: 'https://journal-vanlav.vercel.app/#login', domain: 'journal-vanlav.vercel.app',
-  image: '/sites/journal/full.webp', imageH: 1550, preview: { bg: '#f3f3f4' },
+const journalCase = {
   goal: 'Обновить кабинет студента и сохранить привычное расположение меню, сводки и учебных материалов.',
   solution: 'Сделал графики интерактивными и связал занятия с материалами. На телефоне расположил графики друг под другом.',
   outcome: 'В демо можно выбрать пару, открыть конспект, сдать пример работы и увидеть, как изменились счётчики на главной. Все данные вымышлены.',
 };
-const ORDER = ['forma', 'yoom', 'briz', 'lume'];
+const ORDER = ['journal', 'forma', 'yoom', 'briz', 'lume'];
 
 export default function Shots() {
   const rootRef = useRef<HTMLElement>(null);
@@ -68,14 +65,14 @@ export default function Shots() {
       </div>
 
       <div className="live-list">
-        {[journal, ...sites].map((s, i) => {
+        {sites.map((s, i) => {
           const f = FEATURES[s.id];
-          const isJournal = s.id === journal.id;
-          const work = isJournal ? journal : works.find(w=>w.id===s.id)!;
+          const isJournal = s.id === 'journal';
+          const work = isJournal ? journalCase : works.find(w=>w.id===s.id)!;
           const dur = Math.round(((s.imageH || 4000) / 1280) * 5.2);
           return (
             <article key={s.id} className={'live-row' + (i % 2 ? ' flip' : '')}>
-              <Link href={s.url} prefetch={false} className="lw" target={isJournal ? '_blank' : undefined} rel={isJournal ? 'noopener noreferrer' : undefined} aria-label={isJournal ? 'Открыть демо Journal' : 'Условия адаптации сайта «' + s.title + '»'}>
+              <Link href={s.url} prefetch={false} className="lw" aria-label={isJournal ? 'Открыть карточку Journal' : 'Условия адаптации сайта «' + s.title + '»'}>
                 <Brackets className="lw-br" />
                 <div className="lw-bar">
                   <span className="dots"><i /><i /><i /></span>
@@ -92,7 +89,7 @@ export default function Shots() {
                 <Note className={'lw-note hide-m ' + (i % 2 ? 'l' : 'r')} rot={i % 2 ? -5 : 4} arrow={i % 2 ? 'arrow' : 'loop'} arrowStyle={{ width: 76, transform: i % 2 ? 'scaleX(-1) rotate(-20deg)' : 'scaleX(-1) rotate(40deg)' }}>{f.note}</Note>
               </Link>
               <div className="lw-info">
-                <span className="lw-n">{String(i + 1).padStart(2, '0')}<small>/ 0{sites.length + 1}</small></span>
+                <span className="lw-n">{String(i + 1).padStart(2, '0')}<small>/ 0{sites.length}</small></span>
                 <span className="lw-niche">{s.niche}</span>
                 <h3>{s.title}</h3>
                 <p>{f.lead}</p>
@@ -100,12 +97,12 @@ export default function Shots() {
                 <details className="case-details"><summary>Разбор проекта</summary>
                   <p><b>Задача. </b>{work.goal}</p><p><b>Решение. </b>{work.solution}</p><p><b>Результат. </b>{work.outcome}</p>
                 </details><div className="lw-act">
-                  {'priceLabel' in s ? (
+                  {!isJournal ? (
                     <Link href={s.url} prefetch={false} className="btn btn-accent btn-icon">Адаптация {s.priceLabel} <span className="ic"><ArrowUpRight /></span></Link>
                   ) : (
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="btn btn-accent btn-icon">Открыть демо <span className="ic"><ArrowUpRight /></span></a>
+                    <a href={s.demo} target="_blank" rel="noopener noreferrer" className="btn btn-accent btn-icon">Открыть демо <span className="ic"><ArrowUpRight /></span></a>
                   )}
-                  <a className="btn btn-outline" href="#contact">Обсудить проект</a>
+                  {isJournal ? <Link className="btn btn-outline" href={s.url}>О проекте</Link> : <a className="btn btn-outline" href="#contact">Обсудить проект</a>}
                 </div>
               </div>
             </article>

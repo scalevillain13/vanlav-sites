@@ -107,13 +107,27 @@ export const PRICES = {
 export const PLANS = [PRICES.ready, PRICES.custom].map((p) => ({ ...p, priceLabel: formatPrice(p.from) }));
 export type Plan = (typeof PLANS)[number];
 
-export const CATEGORIES = ['Все', 'Строительство', 'Авто', 'Услуги', 'Красота', 'Медицина', 'Недвижимость', 'Другое'];
+export const CATEGORIES = ['Все', 'Образование', 'Строительство', 'Авто', 'Услуги', 'Красота', 'Медицина', 'Недвижимость', 'Другое'];
 
 // Шаблоны. Чтобы добавить новый — скопируйте объект и поменяйте поля.
 // Когда шаблон станет живым сайтом: положите скриншоты в /public/sites/<id>/ и заполните image (+ cover) + demoUrl + domain.
 // image — длинная склейка экранов сайта шириной 1280px (крутится на ноутбуке и показывается на странице шаблона),
 // cover — один первый экран для карточек.
 const RAW_SITES: RawSite[] = [
+  {
+    id: 'journal', title: 'Journal', niche: 'Образование', group: 'Образование',
+    description: 'Концепт редизайна кабинета студента Академии ТОП с расписанием, оценками и домашними заданиями.',
+    tagline: 'Личный кабинет студента', price: 0,
+    image: '/sites/journal/full.webp', imageH: 1550, cover: '/sites/journal/cover.webp', coverH: 800,
+    demoUrl: 'https://journal-vanlav.vercel.app/#login', domain: 'journal-vanlav.vercel.app',
+    preview: {
+      variant: 'split', bg: '#eeeef1', ink: '#18181c', muted: '#56565f', accent: '#a30736', accentInk: '#fff',
+      surface: '#fff', line: '#dedee4', brand: 'Journal', phone: '', nav: ['Расписание', 'Оценки', 'Задания'],
+      eyebrow: 'Образование', headline: 'Кабинет студента', sub: 'Расписание, оценки и учебные материалы',
+      cta: 'Войти в журнал', cta2: 'Открыть демо', points: ['Расписание', 'Оценки', 'Посещаемость'],
+      services: ['Домашние задания', 'Тесты', 'Материалы'], contactTitle: 'Обращения', contactSub: 'Связаться с учебной частью',
+    },
+  },
   {
     id: 'forma', title: 'Форма', niche: 'Стоматология', group: 'Медицина',
     description: 'Сайт московской стоматологии с калькулятором стоимости лечения, ИИ-ассистентом и записью к врачу.',
@@ -332,7 +346,7 @@ const PROJECTS: Site[] = RAW_SITES.map((s) => ({
   ...s,
   // для заглушек — заранее отрендеренная картинка макета (npm run previews)
   ...(!s.image && MOCK_H[s.id] ? { cover: `/sites/mock/${s.id}.webp`, coverH: MOCK_H[s.id] } : {}),
-  priceLabel: formatPrice(s.price),
+  priceLabel: s.price ? formatPrice(s.price) : 'По запросу',
   url: '/templates/' + s.id,
   // живой сайт открывается напрямую (он запрещает встраивание в iframe), иначе — встроенное демо
   demo: s.demoUrl || '/templates/' + s.id + '/demo',

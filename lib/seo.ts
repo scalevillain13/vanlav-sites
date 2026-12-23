@@ -132,7 +132,7 @@ export function templateLd(site: (typeof SITES)[number]) {
         serviceType: 'Готовый сайт с адаптацией под бизнес',
         image: site.cover || site.image ? abs(site.cover || site.image) : undefined,
         provider: { '@id': ORG_ID },
-        offers: { '@type': 'Offer', price: site.price, priceCurrency: 'RUB', url: abs(site.url), availability: 'https://schema.org/InStock' },
+        offers: !site.price ? undefined : { '@type': 'Offer', price: site.price, priceCurrency: 'RUB', url: abs(site.url), availability: 'https://schema.org/InStock' },
       },
       breadcrumbsLd([{ name: 'Главная', path: '/' }, { name: 'Готовые сайты', path: '/#catalog' }, { name: site.title, path: site.url }]),
       organizationLd(),
