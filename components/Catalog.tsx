@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { CATEGORIES, CATALOG } from '@/lib/data';
+import { CATEGORIES, SITES } from '@/lib/data';
 import SiteCard from './SiteCard';
 import { Note } from './Doodle';
 import { GlowArrow, Sparkle } from './Glow';
@@ -8,7 +8,7 @@ import Link from 'next/link';
 
 const FIRST = 6;
 // сначала живые сайты, потом демо-шаблоны
-const ORDERED = [...CATALOG].sort((a, b) => Number(b.live) - Number(a.live));
+const ORDERED = [...SITES].sort((a, b) => Number(b.live) - Number(a.live));
 
 const plural = (n: number) =>
   n % 10 === 1 && n % 100 !== 11 ? 'проект' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'проекта' : 'проектов';
@@ -31,7 +31,7 @@ export default function Catalog({ niches = [] }: { niches?: { slug: string; name
       <div className="catalog-bar">
         <div role="tablist" className="filters">
           {CATEGORIES.map((c) => {
-            const count = c === 'Все' ? CATALOG.length : CATALOG.filter((s) => s.group === c).length;
+            const count = c === 'Все' ? SITES.length : SITES.filter((s) => s.group === c).length;
             return (
               <button key={c} type="button" role="tab" aria-selected={c === active} onClick={() => { setActive(c); }} className={'filter' + (c === active ? ' on' : '')}>
                 <span>{c}</span><span className="n">{count}</span>

@@ -24,7 +24,6 @@ type RawSite = {
   imageH?: number;
   coverH?: number;
   /** Ссылка на живой сайт. Если пусто — открывается встроенное демо */
-  portfolioOnly?: boolean;
   demoUrl: string;
   domain: string;
   preview: Preview;
@@ -116,9 +115,9 @@ export const CATEGORIES = ['Все', 'Строительство', 'Авто', '
 // cover — один первый экран для карточек.
 const RAW_SITES: RawSite[] = [
   {
-    id: 'forma', title: 'Форма', niche: 'Стоматология', group: 'Медицина', portfolioOnly: true,
+    id: 'forma', title: 'Форма', niche: 'Стоматология', group: 'Медицина',
     description: 'Сайт московской стоматологии с калькулятором стоимости лечения, ИИ-ассистентом и записью к врачу.',
-    tagline: 'Сайт стоматологической клиники', price: 0,
+    tagline: 'Сайт стоматологической клиники', price: PRICES.ready.from,
     image: '/sites/forma/full.webp', imageH: 8598, cover: '/sites/forma/cover.webp', coverH: 764,
     demoUrl: 'https://forma-dent-vanlav.vercel.app/', domain: 'forma-dent-vanlav.vercel.app',
     preview: {
@@ -333,15 +332,14 @@ const PROJECTS: Site[] = RAW_SITES.map((s) => ({
   ...s,
   // для заглушек — заранее отрендеренная картинка макета (npm run previews)
   ...(!s.image && MOCK_H[s.id] ? { cover: `/sites/mock/${s.id}.webp`, coverH: MOCK_H[s.id] } : {}),
-  priceLabel: s.portfolioOnly ? 'Пример работы' : formatPrice(s.price),
-  url: s.portfolioOnly ? s.demoUrl : '/templates/' + s.id,
+  priceLabel: formatPrice(s.price),
+  url: '/templates/' + s.id,
   // живой сайт открывается напрямую (он запрещает встраивание в iframe), иначе — встроенное демо
   demo: s.demoUrl || '/templates/' + s.id + '/demo',
   live: !!s.demoUrl,
 }));
 
-export const SITES = PROJECTS.filter(s => !s.portfolioOnly);
-export const CATALOG = PROJECTS;
+export const SITES = PROJECTS;
 export const SCREEN_SITES = PROJECTS.filter(s => s.live);
 
 export const NICHES = Array.from(new Set(SITES.map((s) => s.niche))).concat(['Другая ниша']);

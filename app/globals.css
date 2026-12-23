@@ -538,9 +538,9 @@ textarea.field { height: auto; padding: 14px 16px; resize: vertical; font-family
 .incl { display: flex; flex-direction: column; border-top: 1px solid var(--line-2); }
 .incl > div { display: flex; align-items: center; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line-2); font-size: 16px; }
 .editable { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); gap: 8px; }
-.editable > div { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 12px; background: #E6E1D5; }
-.editable b { font-size: 16px; font-weight: 500; }
-.editable span { font-size: 13px; line-height: 1.45; color: var(--muted-2); }
+.editable > div { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 12px; background: var(--surface-2); color: var(--text); }
+.editable b { font-size: 16px; font-weight: 600; }
+.editable span { font-size: 14px; line-height: 1.5; color: var(--text-2); }
 .launch { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0 28px; margin-top: 48px; }
 .launch > div { display: flex; flex-direction: column; gap: 12px; padding: 24px 0 36px; border-top: 2px solid var(--accent); }
 .launch small { font-size: 13px; color: var(--accent); }

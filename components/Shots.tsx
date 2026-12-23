@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { works } from '@/lib/portfolio';
 import { useEffect, useRef } from 'react';
 import { SCREEN_SITES as SITES } from '@/lib/data';
@@ -50,7 +51,7 @@ export default function Shots() {
           <span className="label">Портфолио</span>
           <h2 id="shots-h" className="h2">Мои проекты и кейсы</h2>
         </div>
-        <p className="lead">Наведите курсор на превью, чтобы остановить прокрутку. Каждый сайт можно открыть в новой вкладке.</p>
+        <p className="lead">Наведите курсор на превью, чтобы остановить прокрутку. Нажмите на него, чтобы посмотреть условия адаптации.</p>
       </div>
 
       <div className="live-list">
@@ -60,7 +61,7 @@ export default function Shots() {
           const dur = Math.round(((s.imageH || 4000) / 1280) * 5.2);
           return (
             <article key={s.id} className={'live-row' + (i % 2 ? ' flip' : '')}>
-              <div className="lw">
+              <Link href={s.url} prefetch={false} className="lw" aria-label={'Условия адаптации сайта «' + s.title + '»'}>
                 <Brackets className="lw-br" />
                 <div className="lw-bar">
                   <span className="dots"><i /><i /><i /></span>
@@ -75,7 +76,7 @@ export default function Shots() {
                   </picture>
                 </div>
                 <Note className={'lw-note hide-m ' + (i % 2 ? 'l' : 'r')} rot={i % 2 ? -5 : 4} arrow={i % 2 ? 'arrow' : 'loop'} arrowStyle={{ width: 76, transform: i % 2 ? 'scaleX(-1) rotate(-20deg)' : 'scaleX(-1) rotate(40deg)' }}>{f.note}</Note>
-              </div>
+              </Link>
               <div className="lw-info">
                 <span className="lw-n">{String(i + 1).padStart(2, '0')}<small>/ 0{sites.length}</small></span>
                 <span className="lw-niche">{s.niche}</span>
@@ -85,7 +86,7 @@ export default function Shots() {
                 <details className="case-details"><summary>Разбор проекта</summary>
                   <p><b>Задача. </b>{work.goal}</p><p><b>Решение. </b>{work.solution}</p><p><b>Результат. </b>{work.outcome}</p>
                 </details><div className="lw-act">
-                  <a href={s.demoUrl} target="_blank" rel="noopener" className="btn btn-accent btn-icon">Открыть сайт <span className="ic"><ArrowUpRight /></span></a>
+                  <Link href={s.url} prefetch={false} className="btn btn-accent btn-icon">Адаптация {s.priceLabel} <span className="ic"><ArrowUpRight /></span></Link>
                   <a className="btn btn-outline" href="#contact">Обсудить проект</a>
                 </div>
               </div>
