@@ -11,7 +11,7 @@ import { Brackets } from './Glow';
 const FEATURES: Record<string, { lead: string; items: string[]; note: string }> = {
   journal: {
     lead: 'Независимый концепт редизайна электронного журнала Академии ТОП. Сохранил расположение разделов, чтобы студентам не пришлось заново искать расписание и задания.',
-    items: ['Расписание на день, неделю и месяц', 'Оценки и посещаемость по предметам', 'Домашние задания и интерактивные тесты', 'Светлая и тёмная темы'],
+    items: ['Расписание на день, неделю и месяц', 'Оценки и посещаемость по предметам', 'Домашние задания и интерактивные тесты', 'Личный кабинет, демо оплаты и маркет'],
     note: 'можно пройти тест',
   },
   forma: {
@@ -37,8 +37,8 @@ const FEATURES: Record<string, { lead: string; items: string[]; note: string }> 
 };
 const journal = {
   id: 'journal', title: 'Journal', niche: 'Образование · Концепт',
-  url: 'https://journal-vanlav.vercel.app/', domain: 'journal-vanlav.vercel.app',
-  image: '/sites/journal/full.webp', imageH: 1484, preview: { bg: '#f3f3f4' },
+  url: 'https://journal-vanlav.vercel.app/#login', domain: 'journal-vanlav.vercel.app',
+  image: '/sites/journal/full.webp', imageH: 1550, preview: { bg: '#f3f3f4' },
   goal: 'Обновить кабинет студента и сохранить привычное расположение меню, сводки и учебных материалов.',
   solution: 'Сделал графики интерактивными и связал занятия с материалами. На телефоне расположил графики друг под другом.',
   outcome: 'В демо можно выбрать пару, открыть конспект, сдать пример работы и увидеть, как изменились счётчики на главной. Все данные вымышлены.',
@@ -92,7 +92,7 @@ export default function Shots() {
                 <Note className={'lw-note hide-m ' + (i % 2 ? 'l' : 'r')} rot={i % 2 ? -5 : 4} arrow={i % 2 ? 'arrow' : 'loop'} arrowStyle={{ width: 76, transform: i % 2 ? 'scaleX(-1) rotate(-20deg)' : 'scaleX(-1) rotate(40deg)' }}>{f.note}</Note>
               </Link>
               <div className="lw-info">
-                <span className="lw-n">{String(i + 1).padStart(2, '0')}<small>/ 0{sites.length}</small></span>
+                <span className="lw-n">{String(i + 1).padStart(2, '0')}<small>/ 0{sites.length + 1}</small></span>
                 <span className="lw-niche">{s.niche}</span>
                 <h3>{s.title}</h3>
                 <p>{f.lead}</p>
