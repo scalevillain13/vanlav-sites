@@ -1,3 +1,4 @@
+import footerLogo from '../public/brand/logo.png';
 import Link from 'next/link';
 import Image from 'next/image';
 import { CONTACT, SERVICES } from '@/lib/data';
@@ -18,7 +19,7 @@ export default function Footer({ base = '' }: { base?: string }) {
       <div className="footer-inner">
         <div className="footer-grid">
           <div>
-            <Image src="/brand/logo.png" alt="Ванлав — разработка для бизнеса" width={240} height={146} className="footer-logo" sizes="240px" />
+            <Image src={footerLogo} alt="Ванлав — разработка для бизнеса" width={240} height={146} className="footer-logo" sizes="240px" />
             <div className="footer-tag" aria-hidden="true"><span className="hand">Делаем красиво. Делаем с умом.</span><svg viewBox="0 0 260 20"><path d="M4 12 C 70 4, 150 4, 256 10" /></svg></div>
           </div>
           <nav aria-label="Навигация в подвале">
