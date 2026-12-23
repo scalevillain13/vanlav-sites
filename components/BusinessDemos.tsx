@@ -35,7 +35,7 @@ export function Deal() {
         </button>)}
       </div>
       <p className={css.hint} aria-live="polite">{hint}</p>
-      <a className={css.action} href={'/crm-demo.html?sector='+id} target="_blank" rel="noopener" aria-label={'Открыть демо CRM · '+name+' в новой вкладке'}>
+      <a className={css.action} href={'/crm-demo/?sector='+id} target="_blank" rel="noopener" aria-label={'Открыть демо CRM · '+name+' в новой вкладке'}>
         Открыть демо CRM <Icon path="M5 19L19 5M6 5H19V18"/>
       </a>
       <small>Без регистрации · Учебные данные</small>

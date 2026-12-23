@@ -75,7 +75,7 @@ export default async function ServicePage({ params }: Params) {
               <div className="tpl-price"><b>{svc.priceLabel}</b><span>итоговую цену фиксирую до старта</span></div>
               <div className="btn-row" style={{ gap: 12 }}>
                 <a href="#order" className="btn btn-accent btn-icon">Заказать <span className="ic">→</span></a>
-                {svc.id === 'crm' ? <a href="/crm-demo.html" target="_blank" rel="noopener" className="btn btn-outline">Открыть демо CRM ↗</a> :
+                {svc.id === 'crm' ? <a href="/crm-demo/" target="_blank" rel="noopener" className="btn btn-outline">Открыть демо CRM ↗</a> :
                   <Link href={["ai","integration"].includes(svc.id) ? "/#"+svc.id : "/#shots"} className="btn btn-outline">Примеры работы</Link>}
               </div>
             </div>
