@@ -8,6 +8,11 @@ import { Brackets } from './Glow';
 
 // Что реально есть на каждом живом сайте (по их экранам)
 const FEATURES: Record<string, { lead: string; items: string[]; note: string }> = {
+  forma: {
+    lead: 'Стоматология в Москве, где во время приёма можно слушать свою музыку. Эту идею на первом экране передаёт зуб в наушниках.',
+    items: ['Услуги и цены в карточках и списком', 'Калькулятор стоимости лечения', 'Чат с ИИ-ассистентом', 'Карточки врачей и ближайшее время приёма'],
+    note: 'можно включить музыку',
+  },
   briz: {
     lead: 'Клининг в Сочи и Адлере. Свежий светлый сайт с акцентом на цены и реальные объекты.',
     items: ['Цены по видам уборки', 'Слайдер «до и после»', 'Объекты за месяц и команда', 'Сертификаты и отзывы', 'Карта и контакты'],
@@ -24,7 +29,7 @@ const FEATURES: Record<string, { lead: string; items: string[]; note: string }> 
     note:'карточки можно крутить',
   },
 };
-const ORDER = ['yoom', 'briz', 'lume'];
+const ORDER = ['forma', 'yoom', 'briz', 'lume'];
 
 export default function Shots() {
   const rootRef = useRef<HTMLElement>(null);
@@ -45,7 +50,7 @@ export default function Shots() {
           <span className="label">Портфолио</span>
           <h2 id="shots-h" className="h2">Мои проекты и кейсы</h2>
         </div>
-        <p className="lead">Три сайта, которые уже работают. Окна прокручиваются сами — наведите курсор, чтобы остановить и рассмотреть.</p>
+        <p className="lead">Наведите курсор на превью, чтобы остановить прокрутку. Каждый сайт можно открыть в новой вкладке.</p>
       </div>
 
       <div className="live-list">

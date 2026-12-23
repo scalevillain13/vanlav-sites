@@ -58,7 +58,7 @@ export default function Hero() {
             <Orbit className="hero-orbit" />
             <Sparkles className="hero-sparkles" items={[[6, 14, 18], [97, 4, 24], [99, 62, 14, true], [3, 58, 20], [42, 1, 12, true], [74, 98, 16]]} />
             <a href="#shots" className="hero-float">
-              <span className="t"><b>Мои проекты</b><small>yoom.pro, Lumé и Бриз</small></span>
+              <span className="t"><b>Мои проекты</b><small>Форма, yoom.pro, Lumé и Бриз</small></span>
               <span className="p">Портфолио</span>
             </a>
           </div>

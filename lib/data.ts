@@ -24,6 +24,7 @@ type RawSite = {
   imageH?: number;
   coverH?: number;
   /** Ссылка на живой сайт. Если пусто — открывается встроенное демо */
+  portfolioOnly?: boolean;
   demoUrl: string;
   domain: string;
   preview: Preview;
@@ -107,13 +108,27 @@ export const PRICES = {
 export const PLANS = [PRICES.ready, PRICES.custom].map((p) => ({ ...p, priceLabel: formatPrice(p.from) }));
 export type Plan = (typeof PLANS)[number];
 
-export const CATEGORIES = ['Все', 'Строительство', 'Авто', 'Услуги', 'Красота', 'Недвижимость', 'Другое'];
+export const CATEGORIES = ['Все', 'Строительство', 'Авто', 'Услуги', 'Красота', 'Медицина', 'Недвижимость', 'Другое'];
 
 // Шаблоны. Чтобы добавить новый — скопируйте объект и поменяйте поля.
 // Когда шаблон станет живым сайтом: положите скриншоты в /public/sites/<id>/ и заполните image (+ cover) + demoUrl + domain.
 // image — длинная склейка экранов сайта шириной 1280px (крутится на ноутбуке и показывается на странице шаблона),
 // cover — один первый экран для карточек.
 const RAW_SITES: RawSite[] = [
+  {
+    id: 'forma', title: 'Форма', niche: 'Стоматология', group: 'Медицина', portfolioOnly: true,
+    description: 'Сайт московской стоматологии с калькулятором стоимости лечения, ИИ-ассистентом и записью к врачу.',
+    tagline: 'Сайт стоматологической клиники', price: 0,
+    image: '/sites/forma/full.webp', imageH: 8598, cover: '/sites/forma/cover.webp', coverH: 764,
+    demoUrl: 'https://forma-dent-vanlav.vercel.app/', domain: 'forma-dent-vanlav.vercel.app',
+    preview: {
+      variant: 'split', bg: '#FFD6DF', ink: '#640827', muted: '#72344A', accent: '#D9093B', accentInk: '#FFFFFF',
+      surface: '#FFF8F4', line: '#F3BACA', brand: 'форма', phone: '', nav: ['Услуги и цены', 'Врачи', 'О клинике', 'Контакты'],
+      eyebrow: 'Стоматология в Москве', headline: 'Улыбка в форме', sub: 'Лечим зубы под любимую музыку.',
+      cta: 'Записаться на приём', cta2: 'Услуги и цены', points: ['Калькулятор', 'ИИ-ассистент', 'Запись'],
+      services: ['Терапия', 'Гигиена', 'Ортодонтия'], contactTitle: 'Записаться на приём', contactSub: 'Выберите врача и время',
+    },
+  },
   {
     id:'yoom', title:'yoom.pro', niche:'Новостройки', group:'Недвижимость',
     description:'Каталог новостроек с подбором квартир, планировками и ценами застройщиков.',
@@ -318,14 +333,15 @@ const PROJECTS: Site[] = RAW_SITES.map((s) => ({
   ...s,
   // для заглушек — заранее отрендеренная картинка макета (npm run previews)
   ...(!s.image && MOCK_H[s.id] ? { cover: `/sites/mock/${s.id}.webp`, coverH: MOCK_H[s.id] } : {}),
-  priceLabel: formatPrice(s.price),
-  url: '/templates/' + s.id,
+  priceLabel: s.portfolioOnly ? 'Пример работы' : formatPrice(s.price),
+  url: s.portfolioOnly ? s.demoUrl : '/templates/' + s.id,
   // живой сайт открывается напрямую (он запрещает встраивание в iframe), иначе — встроенное демо
   demo: s.demoUrl || '/templates/' + s.id + '/demo',
   live: !!s.demoUrl,
 }));
 
-export const SITES = PROJECTS;
+export const SITES = PROJECTS.filter(s => !s.portfolioOnly);
+export const CATALOG = PROJECTS;
 export const SCREEN_SITES = PROJECTS.filter(s => s.live);
 
 export const NICHES = Array.from(new Set(SITES.map((s) => s.niche))).concat(['Другая ниша']);
