@@ -132,7 +132,7 @@ const RAW_SITES: RawSite[] = [
     id: 'forma', title: 'Форма', niche: 'Детская стоматология', group: 'Медицина',
     description: 'Сайт детской стоматологии в Москве с калькулятором стоимости лечения, ИИ-ассистентом и записью к врачу.',
     tagline: 'Сайт детской стоматологии', price: PRICES.ready.from,
-    image: '/sites/forma/full.webp', imageH: 10393, cover: '/sites/forma/cover.webp', coverH: 764,
+    image: '/sites/forma/full.webp', imageH: 10529, cover: '/sites/forma/cover.webp', coverH: 764,
     demoUrl: 'https://forma-dent-vanlav.vercel.app/', domain: 'forma-dent-vanlav.vercel.app',
     preview: {
       variant: 'split', bg: '#FFD6DF', ink: '#640827', muted: '#72344A', accent: '#D9093B', accentInk: '#FFFFFF',
