@@ -9,6 +9,11 @@ import { Brackets } from './Glow';
 
 // Что реально есть на каждом живом сайте (по их экранам)
 const FEATURES: Record<string, { lead: string; items: string[]; note: string }> = {
+  journal: {
+    lead: 'Независимый концепт редизайна электронного журнала Академии ТОП. Сохранил расположение разделов, чтобы студентам не пришлось заново искать расписание и задания.',
+    items: ['Расписание на день, неделю и месяц', 'Оценки и посещаемость по предметам', 'Домашние задания и интерактивные тесты', 'Светлая и тёмная темы'],
+    note: 'можно пройти тест',
+  },
   forma: {
     lead: 'Стоматология в Москве, где во время приёма можно слушать свою музыку. Эту идею на первом экране передаёт зуб в наушниках.',
     items: ['Услуги и цены в карточках и списком', 'Калькулятор стоимости лечения', 'Чат с ИИ-ассистентом', 'Карточки врачей и ближайшее время приёма'],
@@ -29,6 +34,14 @@ const FEATURES: Record<string, { lead: string; items: string[]; note: string }> 
     items:['Галерея жилых комплексов','Фильтры и цены','Планировки квартир','Подбор по районам'],
     note:'карточки можно крутить',
   },
+};
+const journal = {
+  id: 'journal', title: 'Journal', niche: 'Образование · Концепт',
+  url: 'https://journal-vanlav.vercel.app/', domain: 'journal-vanlav.vercel.app',
+  image: '/sites/journal/full.webp', imageH: 1484, preview: { bg: '#f3f3f4' },
+  goal: 'Обновить кабинет студента и сохранить привычное расположение меню, сводки и учебных материалов.',
+  solution: 'Сделал графики интерактивными и связал занятия с материалами. На телефоне расположил графики друг под другом.',
+  outcome: 'В демо можно выбрать пару, открыть конспект, сдать пример работы и увидеть, как изменились счётчики на главной. Все данные вымышлены.',
 };
 const ORDER = ['forma', 'yoom', 'briz', 'lume'];
 
@@ -51,17 +64,18 @@ export default function Shots() {
           <span className="label">Портфолио</span>
           <h2 id="shots-h" className="h2">Мои проекты и кейсы</h2>
         </div>
-        <p className="lead">Наведите курсор на превью, чтобы остановить прокрутку. Нажмите на него, чтобы посмотреть условия адаптации.</p>
+        <p className="lead">Наведите курсор на превью, чтобы остановить прокрутку. Нажмите на превью, чтобы открыть демо или посмотреть условия адаптации.</p>
       </div>
 
       <div className="live-list">
-        {sites.map((s, i) => {
+        {[journal, ...sites].map((s, i) => {
           const f = FEATURES[s.id];
-          const work = works.find(w=>w.id===s.id)!;
+          const isJournal = s.id === journal.id;
+          const work = isJournal ? journal : works.find(w=>w.id===s.id)!;
           const dur = Math.round(((s.imageH || 4000) / 1280) * 5.2);
           return (
             <article key={s.id} className={'live-row' + (i % 2 ? ' flip' : '')}>
-              <Link href={s.url} prefetch={false} className="lw" aria-label={'Условия адаптации сайта «' + s.title + '»'}>
+              <Link href={s.url} prefetch={false} className="lw" target={isJournal ? '_blank' : undefined} rel={isJournal ? 'noopener noreferrer' : undefined} aria-label={isJournal ? 'Открыть демо Journal' : 'Условия адаптации сайта «' + s.title + '»'}>
                 <Brackets className="lw-br" />
                 <div className="lw-bar">
                   <span className="dots"><i /><i /><i /></span>
@@ -72,7 +86,7 @@ export default function Shots() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <picture>
                     <source media="(max-width: 760px)" srcSet={s.image.replace(/full\.(?:jpe?g|webp)$/, 'full-sm.webp')} />
-                    <img src={s.image.replace(/\.jpe?g$/, '.webp')} alt={`${s.title} — сайт целиком`} width={1280} height={s.imageH} loading="lazy" decoding="async" />
+                    <img src={s.image.replace(/\.jpe?g$/, '.webp')} alt={isJournal ? 'Journal — кабинет студента' : `${s.title} — сайт целиком`} width={1280} height={s.imageH} loading="lazy" decoding="async" />
                   </picture>
                 </div>
                 <Note className={'lw-note hide-m ' + (i % 2 ? 'l' : 'r')} rot={i % 2 ? -5 : 4} arrow={i % 2 ? 'arrow' : 'loop'} arrowStyle={{ width: 76, transform: i % 2 ? 'scaleX(-1) rotate(-20deg)' : 'scaleX(-1) rotate(40deg)' }}>{f.note}</Note>
@@ -86,7 +100,11 @@ export default function Shots() {
                 <details className="case-details"><summary>Разбор проекта</summary>
                   <p><b>Задача. </b>{work.goal}</p><p><b>Решение. </b>{work.solution}</p><p><b>Результат. </b>{work.outcome}</p>
                 </details><div className="lw-act">
-                  <Link href={s.url} prefetch={false} className="btn btn-accent btn-icon">Адаптация {s.priceLabel} <span className="ic"><ArrowUpRight /></span></Link>
+                  {'priceLabel' in s ? (
+                    <Link href={s.url} prefetch={false} className="btn btn-accent btn-icon">Адаптация {s.priceLabel} <span className="ic"><ArrowUpRight /></span></Link>
+                  ) : (
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="btn btn-accent btn-icon">Открыть демо <span className="ic"><ArrowUpRight /></span></a>
+                  )}
                   <a className="btn btn-outline" href="#contact">Обсудить проект</a>
                 </div>
               </div>
